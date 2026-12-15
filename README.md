@@ -1,6 +1,8 @@
-# Espeo AI SDLC Cost API
+# x402 AI FinOps API
 
 A pay-per-call HTTP API built on [x402](https://www.x402.org) v2. Agents pay in USDC for LLM token prices, cost estimates for AI-assisted development, and value results. There are no accounts or API keys. Each call is paid from the caller's own wallet, and the payment is sent in HTTP headers.
+
+In the code and in API responses, the service still uses its earlier name, Espeo AI SDLC Cost API.
 
 ## Status
 
@@ -138,6 +140,8 @@ This snapshot gets no security support. See [SECURITY.md](SECURITY.md).
 - Routes are told apart by price only. A signed payment doesn't name a route, so any route with the same price, asset, network and receiver would accept it. The server won't start if two paid routes share all of these ([SPEC.md](SPEC.md) §2).
 - There's no rate limiting in the API. If other people can reach it, put it behind a proxy that limits requests.
 - Without the private estimate service, `/v1/estimate` and `/v1/value` return fixed sample answers rather than calculating anything.
+- With the stub, the `/buy` value report shows your own hourly rate and hours next to the sample answer's team size, developer cost and options, so "What you asked for" won't match what you entered.
+- The `/buy` value report doesn't show which usage profile its AI cost is based on. The JSON response has it under `assumptions.usage_profile.label`.
 
 ## Documents
 

@@ -2,7 +2,7 @@
 
 The project's first step: run the x402 reference example on testnet. Most of the time goes on wallets and the faucet.
 
-Run every command below from the `handson/` folder. It needs Python 3.10 or later and a recent uv; run `uv sync` there once first.
+Run every command below from the `handson/` folder. It needs Python 3.11 or later and a recent uv; run `uv sync` there once first.
 
 ## What's ready (2026-10-22)
 

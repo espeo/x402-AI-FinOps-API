@@ -3,7 +3,7 @@ name = "x402-handson"
 version = "0.1.0"
 description = "Hands-on: the x402 reference FastAPI server and httpx client, EVM only, on Base Sepolia"
 license = "Apache-2.0"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "x402[fastapi,httpx,evm]==2.25.0",
     "python-dotenv>=1.2.1",
