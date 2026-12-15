@@ -1,0 +1,1107 @@
+{
+  "default": {
+    "inputs": {
+      "team_size": 5,
+      "duration_weeks": 12,
+      "billing_model": "team",
+      "team_plan": {
+        "seat_type": "premium",
+        "billing_cycle": "monthly"
+      },
+      "model_mix": {
+        "claude-sonnet-5-5": 0.6,
+        "claude-opus-5-5": 0.3,
+        "claude-haiku-5-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757
+      },
+      "usage_profile": "vendor_figure"
+    },
+    "tokens_by_class": {
+      "input": 96891876,
+      "output": 48445832,
+      "cache_write_5m": 155027045,
+      "cache_write_1h": 232540461,
+      "cache_read": 2745269475
+    },
+    "by_model": [
+      {
+        "model_id": "claude-sonnet-5-5",
+        "share": 0.6,
+        "tokens_by_class": {
+          "input": 58135126,
+          "output": 29067499,
+          "cache_write_5m": 93016227,
+          "cache_write_1h": 139524276,
+          "cache_read": 1647161685
+        },
+        "list_cost_by_class": {
+          "input": 116.27,
+          "output": 290.67,
+          "cache_write_5m": 232.54,
+          "cache_write_1h": 558.1,
+          "cache_read": 164.72
+        },
+        "list_cost_usd": 1362.3
+      },
+      {
+        "model_id": "claude-opus-5-5",
+        "share": 0.3,
+        "tokens_by_class": {
+          "input": 29067563,
+          "output": 14533750,
+          "cache_write_5m": 46508113,
+          "cache_write_1h": 69762138,
+          "cache_read": 823580843
+        },
+        "list_cost_by_class": {
+          "input": 116.27,
+          "output": 290.67,
+          "cache_write_5m": 232.54,
+          "cache_write_1h": 558.1,
+          "cache_read": 164.72
+        },
+        "list_cost_usd": 1362.3
+      },
+      {
+        "model_id": "claude-haiku-5-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 9689188,
+          "output": 4844583,
+          "cache_write_5m": 15502704,
+          "cache_write_1h": 23254046,
+          "cache_read": 274526948
+        },
+        "list_cost_by_class": {
+          "input": 2.91,
+          "output": 7.27,
+          "cache_write_5m": 5.81,
+          "cache_write_1h": 13.95,
+          "cache_read": 8.24
+        },
+        "list_cost_usd": 38.18
+      }
+    ],
+    "list_cost_usd": 2769.23,
+    "list_cost_by_class": {
+      "input": 235.45,
+      "output": 588.62,
+      "cache_write_5m": 470.89,
+      "cache_write_1h": 1130.15,
+      "cache_read": 337.67,
+      "web": 6.46
+    },
+    "cost_by_billing_model": {
+      "api": {
+        "total_usd": 2769.23,
+        "basis": "Every token at API list price, plus web search"
+      },
+      "team": {
+        "total_usd": 1875.0,
+        "basis": "15 seat-months × $125 (premium, billed monthly); usage beyond plan limits not estimated",
+        "seat_months": 15,
+        "seat_price_usd": 125.0,
+        "extra_usage": "not_estimated"
+      },
+      "enterprise": {
+        "total_usd": 3069.23,
+        "basis": "15 seat-months × $20 (billed annually), plus usage at API list price",
+        "seat_months": 15,
+        "seat_price_usd": 20.0
+      }
+    },
+    "headline": {
+      "billing_model": "team",
+      "total_usd": 1875.0
+    },
+    "leverage_ratio": 1.48,
+    "assumptions": {
+      "usage_profile": {
+        "profile_id": "vendor-figure-sample-v1",
+        "kind": "vendor_figure",
+        "label": "Anthropic-published typical cost (vendor figure): tokens derived from about $13 per developer per active day, not measured usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 454853,
+          "output": 227426,
+          "cache_write_5m": 727765,
+          "cache_write_1h": 1091647,
+          "cache_read": 12887500
+        },
+        "web_search_per_active_day": 3.0324,
+        "active_days_per_week": 3.5503,
+        "cache_hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        },
+        "source": {
+          "publisher": "Anthropic",
+          "title": "Manage costs effectively (Claude Code docs)",
+          "url": "https://code.claude.com/docs/en/costs",
+          "quote": "around $13 per developer per active day and $150-250 per developer per month",
+          "page_date": null,
+          "retrieved_on": "2026-11-18",
+          "basis": "A vendor figure: the page gives the average across enterprise deployments. It doesn't state its method, sample size, models or whether the cost is at list price."
+        },
+        "conversion": {
+          "from_profile": "illustrative-sample-v1",
+          "price_book_version": "anthropic-2026-11-16",
+          "target_cost_per_active_day_usd": 13,
+          "from_cost_per_active_day_usd": 8.57,
+          "scale_factor": 1.5162,
+          "cost_per_active_day_usd": 13.0,
+          "target_cost_per_month_usd": [
+            150,
+            250
+          ],
+          "cost_per_month_usd": 200.0,
+          "method": [
+            "Price one active developer-day of the illustrative sample profile (illustrative-sample-v1) at list price on price book anthropic-2026-11-16, with its own model mix and cache behaviour: $8.57 ($8.5742 before rounding).",
+            "Scale every token class and web search by 13 ÷ 8.5742 = 1.5162, rounded to whole tokens, so the same day costs $13.00.",
+            "Active days per week: the midpoint of $150-250 a month is $200; $200 ÷ $13 a day ÷ 52/12 weeks a month = 3.5503. That makes $200.00 a month."
+          ],
+          "assumptions": [
+            "Anthropic publishes a cost, not tokens. The split across token classes, the cache behaviour and the model mix are the illustrative sample profile's: invented numbers, not anyone's usage. A cheaper mix would turn the same cost into more tokens.",
+            "The figure is taken to be at list price. The page doesn't say, and it doesn't state its method, sample size or models.",
+            "Active days per week are derived, not published. They assume the daily and monthly figures describe the same developers on the same price basis.",
+            "The $13 holds at this profile's own model mix and cache behaviour on anthropic-2026-11-16. A request that sets its own mix or cache keeps these tokens and prices them its way, so its cost per day differs, as it does on a later price book.",
+            "Not measured usage and not a forecast: tokens consistent with the published cost under these assumptions."
+          ]
+        }
+      },
+      "notes": [
+        "Usage is derived from a vendor's published average cost, not measured: Anthropic gives about $13 per developer per active day (Manage costs effectively (Claude Code docs), https://code.claude.com/docs/en/costs; the page has no date; retrieved 2026-11-18). The conversion to tokens and its assumptions are in usage_profile.conversion. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    },
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27"
+  },
+  "small": {
+    "inputs": {
+      "team_size": 1,
+      "duration_weeks": 1,
+      "billing_model": "api",
+      "team_plan": {
+        "seat_type": "standard",
+        "billing_cycle": "monthly"
+      },
+      "model_mix": {
+        "claude-sonnet-5-5": 0.6,
+        "claude-opus-5-5": 0.3,
+        "claude-haiku-5-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757
+      },
+      "usage_profile": "vendor_figure"
+    },
+    "tokens_by_class": {
+      "input": 1614865,
+      "output": 807431,
+      "cache_write_5m": 2583784,
+      "cache_write_1h": 3875674,
+      "cache_read": 45754491
+    },
+    "by_model": [
+      {
+        "model_id": "claude-sonnet-5-5",
+        "share": 0.6,
+        "tokens_by_class": {
+          "input": 968919,
+          "output": 484458,
+          "cache_write_5m": 1550270,
+          "cache_write_1h": 2325405,
+          "cache_read": 27452695
+        },
+        "list_cost_by_class": {
+          "input": 1.94,
+          "output": 4.84,
+          "cache_write_5m": 3.88,
+          "cache_write_1h": 9.3,
+          "cache_read": 2.75
+        },
+        "list_cost_usd": 22.7
+      },
+      {
+        "model_id": "claude-opus-5-5",
+        "share": 0.3,
+        "tokens_by_class": {
+          "input": 484459,
+          "output": 242229,
+          "cache_write_5m": 775135,
+          "cache_write_1h": 1162702,
+          "cache_read": 13726347
+        },
+        "list_cost_by_class": {
+          "input": 1.94,
+          "output": 4.84,
+          "cache_write_5m": 3.88,
+          "cache_write_1h": 9.3,
+          "cache_read": 2.75
+        },
+        "list_cost_usd": 22.7
+      },
+      {
+        "model_id": "claude-haiku-5-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 161486,
+          "output": 80743,
+          "cache_write_5m": 258378,
+          "cache_write_1h": 387567,
+          "cache_read": 4575449
+        },
+        "list_cost_by_class": {
+          "input": 0.05,
+          "output": 0.12,
+          "cache_write_5m": 0.1,
+          "cache_write_1h": 0.23,
+          "cache_read": 0.14
+        },
+        "list_cost_usd": 0.64
+      }
+    ],
+    "list_cost_usd": 46.15,
+    "list_cost_by_class": {
+      "input": 3.92,
+      "output": 9.81,
+      "cache_write_5m": 7.85,
+      "cache_write_1h": 18.84,
+      "cache_read": 5.63,
+      "web": 0.11
+    },
+    "cost_by_billing_model": {
+      "api": {
+        "total_usd": 46.15,
+        "basis": "Every token at API list price, plus web search"
+      },
+      "team": {
+        "total_usd": 25.0,
+        "basis": "1 seat-months × $25 (standard, billed monthly); usage beyond plan limits not estimated",
+        "seat_months": 1,
+        "seat_price_usd": 25.0,
+        "extra_usage": "not_estimated"
+      },
+      "enterprise": {
+        "total_usd": 66.15,
+        "basis": "1 seat-months × $20 (billed annually), plus usage at API list price",
+        "seat_months": 1,
+        "seat_price_usd": 20.0
+      }
+    },
+    "headline": {
+      "billing_model": "api",
+      "total_usd": 46.15
+    },
+    "leverage_ratio": 1.85,
+    "assumptions": {
+      "usage_profile": {
+        "profile_id": "vendor-figure-sample-v1",
+        "kind": "vendor_figure",
+        "label": "Anthropic-published typical cost (vendor figure): tokens derived from about $13 per developer per active day, not measured usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 454853,
+          "output": 227426,
+          "cache_write_5m": 727765,
+          "cache_write_1h": 1091647,
+          "cache_read": 12887500
+        },
+        "web_search_per_active_day": 3.0324,
+        "active_days_per_week": 3.5503,
+        "cache_hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        },
+        "source": {
+          "publisher": "Anthropic",
+          "title": "Manage costs effectively (Claude Code docs)",
+          "url": "https://code.claude.com/docs/en/costs",
+          "quote": "around $13 per developer per active day and $150-250 per developer per month",
+          "page_date": null,
+          "retrieved_on": "2026-11-18",
+          "basis": "A vendor figure: the page gives the average across enterprise deployments. It doesn't state its method, sample size, models or whether the cost is at list price."
+        },
+        "conversion": {
+          "from_profile": "illustrative-sample-v1",
+          "price_book_version": "anthropic-2026-11-16",
+          "target_cost_per_active_day_usd": 13,
+          "from_cost_per_active_day_usd": 8.57,
+          "scale_factor": 1.5162,
+          "cost_per_active_day_usd": 13.0,
+          "target_cost_per_month_usd": [
+            150,
+            250
+          ],
+          "cost_per_month_usd": 200.0,
+          "method": [
+            "Price one active developer-day of the illustrative sample profile (illustrative-sample-v1) at list price on price book anthropic-2026-11-16, with its own model mix and cache behaviour: $8.57 ($8.5742 before rounding).",
+            "Scale every token class and web search by 13 ÷ 8.5742 = 1.5162, rounded to whole tokens, so the same day costs $13.00.",
+            "Active days per week: the midpoint of $150-250 a month is $200; $200 ÷ $13 a day ÷ 52/12 weeks a month = 3.5503. That makes $200.00 a month."
+          ],
+          "assumptions": [
+            "Anthropic publishes a cost, not tokens. The split across token classes, the cache behaviour and the model mix are the illustrative sample profile's: invented numbers, not anyone's usage. A cheaper mix would turn the same cost into more tokens.",
+            "The figure is taken to be at list price. The page doesn't say, and it doesn't state its method, sample size or models.",
+            "Active days per week are derived, not published. They assume the daily and monthly figures describe the same developers on the same price basis.",
+            "The $13 holds at this profile's own model mix and cache behaviour on anthropic-2026-11-16. A request that sets its own mix or cache keeps these tokens and prices them its way, so its cost per day differs, as it does on a later price book.",
+            "Not measured usage and not a forecast: tokens consistent with the published cost under these assumptions."
+          ]
+        }
+      },
+      "notes": [
+        "Usage is derived from a vendor's published average cost, not measured: Anthropic gives about $13 per developer per active day (Manage costs effectively (Claude Code docs), https://code.claude.com/docs/en/costs; the page has no date; retrieved 2026-11-18). The conversion to tokens and its assumptions are in usage_profile.conversion. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    },
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27"
+  },
+  "team_standard_annual": {
+    "inputs": {
+      "team_size": 25,
+      "duration_weeks": 26,
+      "billing_model": "team",
+      "team_plan": {
+        "seat_type": "standard",
+        "billing_cycle": "annual"
+      },
+      "model_mix": {
+        "claude-sonnet-5-5": 0.6,
+        "claude-opus-5-5": 0.3,
+        "claude-haiku-5-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757
+      },
+      "usage_profile": "vendor_figure"
+    },
+    "tokens_by_class": {
+      "input": 1049661994,
+      "output": 524829843,
+      "cache_write_5m": 1679459652,
+      "cache_write_1h": 2519188324,
+      "cache_read": 29740419313
+    },
+    "by_model": [
+      {
+        "model_id": "claude-sonnet-5-5",
+        "share": 0.6,
+        "tokens_by_class": {
+          "input": 629797196,
+          "output": 314897906,
+          "cache_write_5m": 1007675791,
+          "cache_write_1h": 1511512994,
+          "cache_read": 17844251588
+        },
+        "list_cost_by_class": {
+          "input": 1259.59,
+          "output": 3148.98,
+          "cache_write_5m": 2519.19,
+          "cache_write_1h": 6046.05,
+          "cache_read": 1784.43
+        },
+        "list_cost_usd": 14758.24
+      },
+      {
+        "model_id": "claude-opus-5-5",
+        "share": 0.3,
+        "tokens_by_class": {
+          "input": 314898598,
+          "output": 157448953,
+          "cache_write_5m": 503837896,
+          "cache_write_1h": 755756497,
+          "cache_read": 8922125794
+        },
+        "list_cost_by_class": {
+          "input": 1259.59,
+          "output": 3148.98,
+          "cache_write_5m": 2519.19,
+          "cache_write_1h": 6046.05,
+          "cache_read": 1784.43
+        },
+        "list_cost_usd": 14758.24
+      },
+      {
+        "model_id": "claude-haiku-5-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 104966199,
+          "output": 52482984,
+          "cache_write_5m": 167945965,
+          "cache_write_1h": 251918832,
+          "cache_read": 2974041931
+        },
+        "list_cost_by_class": {
+          "input": 31.49,
+          "output": 78.72,
+          "cache_write_5m": 62.98,
+          "cache_write_1h": 151.15,
+          "cache_read": 89.22
+        },
+        "list_cost_usd": 413.57
+      }
+    ],
+    "list_cost_usd": 30000.03,
+    "list_cost_by_class": {
+      "input": 2550.68,
+      "output": 6376.68,
+      "cache_write_5m": 5101.36,
+      "cache_write_1h": 12243.26,
+      "cache_read": 3658.07,
+      "web": 69.98
+    },
+    "cost_by_billing_model": {
+      "api": {
+        "total_usd": 30000.03,
+        "basis": "Every token at API list price, plus web search"
+      },
+      "team": {
+        "total_usd": 3000.0,
+        "basis": "150 seat-months × $20 (standard, billed annually); usage beyond plan limits not estimated",
+        "seat_months": 150,
+        "seat_price_usd": 20.0,
+        "extra_usage": "not_estimated"
+      },
+      "enterprise": {
+        "total_usd": 33000.03,
+        "basis": "150 seat-months × $20 (billed annually), plus usage at API list price",
+        "seat_months": 150,
+        "seat_price_usd": 20.0
+      }
+    },
+    "headline": {
+      "billing_model": "team",
+      "total_usd": 3000.0
+    },
+    "leverage_ratio": 10.0,
+    "assumptions": {
+      "usage_profile": {
+        "profile_id": "vendor-figure-sample-v1",
+        "kind": "vendor_figure",
+        "label": "Anthropic-published typical cost (vendor figure): tokens derived from about $13 per developer per active day, not measured usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 454853,
+          "output": 227426,
+          "cache_write_5m": 727765,
+          "cache_write_1h": 1091647,
+          "cache_read": 12887500
+        },
+        "web_search_per_active_day": 3.0324,
+        "active_days_per_week": 3.5503,
+        "cache_hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        },
+        "source": {
+          "publisher": "Anthropic",
+          "title": "Manage costs effectively (Claude Code docs)",
+          "url": "https://code.claude.com/docs/en/costs",
+          "quote": "around $13 per developer per active day and $150-250 per developer per month",
+          "page_date": null,
+          "retrieved_on": "2026-11-18",
+          "basis": "A vendor figure: the page gives the average across enterprise deployments. It doesn't state its method, sample size, models or whether the cost is at list price."
+        },
+        "conversion": {
+          "from_profile": "illustrative-sample-v1",
+          "price_book_version": "anthropic-2026-11-16",
+          "target_cost_per_active_day_usd": 13,
+          "from_cost_per_active_day_usd": 8.57,
+          "scale_factor": 1.5162,
+          "cost_per_active_day_usd": 13.0,
+          "target_cost_per_month_usd": [
+            150,
+            250
+          ],
+          "cost_per_month_usd": 200.0,
+          "method": [
+            "Price one active developer-day of the illustrative sample profile (illustrative-sample-v1) at list price on price book anthropic-2026-11-16, with its own model mix and cache behaviour: $8.57 ($8.5742 before rounding).",
+            "Scale every token class and web search by 13 ÷ 8.5742 = 1.5162, rounded to whole tokens, so the same day costs $13.00.",
+            "Active days per week: the midpoint of $150-250 a month is $200; $200 ÷ $13 a day ÷ 52/12 weeks a month = 3.5503. That makes $200.00 a month."
+          ],
+          "assumptions": [
+            "Anthropic publishes a cost, not tokens. The split across token classes, the cache behaviour and the model mix are the illustrative sample profile's: invented numbers, not anyone's usage. A cheaper mix would turn the same cost into more tokens.",
+            "The figure is taken to be at list price. The page doesn't say, and it doesn't state its method, sample size or models.",
+            "Active days per week are derived, not published. They assume the daily and monthly figures describe the same developers on the same price basis.",
+            "The $13 holds at this profile's own model mix and cache behaviour on anthropic-2026-11-16. A request that sets its own mix or cache keeps these tokens and prices them its way, so its cost per day differs, as it does on a later price book.",
+            "Not measured usage and not a forecast: tokens consistent with the published cost under these assumptions."
+          ]
+        }
+      },
+      "notes": [
+        "Usage is derived from a vendor's published average cost, not measured: Anthropic gives about $13 per developer per active day (Manage costs effectively (Claude Code docs), https://code.claude.com/docs/en/costs; the page has no date; retrieved 2026-11-18). The conversion to tokens and its assumptions are in usage_profile.conversion. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    },
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27"
+  },
+  "enterprise_own_mix": {
+    "inputs": {
+      "team_size": 200,
+      "duration_weeks": 52,
+      "billing_model": "enterprise",
+      "team_plan": {
+        "seat_type": "premium",
+        "billing_cycle": "annual"
+      },
+      "model_mix": {
+        "claude-opus-5-5": 0.5,
+        "claude-sonnet-5-5": 0.4,
+        "claude-haiku-5-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.7,
+        "write_1h_share": 0.2
+      },
+      "usage_profile": "vendor_figure"
+    },
+    "tokens_by_class": {
+      "input": 33589180110,
+      "output": 8397277489,
+      "cache_write_5m": 107485376353,
+      "cache_write_1h": 26871344088,
+      "cache_read": 391873767955
+    },
+    "by_model": [
+      {
+        "model_id": "claude-opus-5-5",
+        "share": 0.5,
+        "tokens_by_class": {
+          "input": 16794590055,
+          "output": 4198638745,
+          "cache_write_5m": 53742688177,
+          "cache_write_1h": 13435672044,
+          "cache_read": 195936883977
+        },
+        "list_cost_by_class": {
+          "input": 67178.36,
+          "output": 83972.77,
+          "cache_write_5m": 268713.44,
+          "cache_write_1h": 107485.38,
+          "cache_read": 39187.38
+        },
+        "list_cost_usd": 566537.33
+      },
+      {
+        "model_id": "claude-sonnet-5-5",
+        "share": 0.4,
+        "tokens_by_class": {
+          "input": 13435672044,
+          "output": 3358910996,
+          "cache_write_5m": 42994150541,
+          "cache_write_1h": 10748537635,
+          "cache_read": 156749507182
+        },
+        "list_cost_by_class": {
+          "input": 26871.34,
+          "output": 33589.11,
+          "cache_write_5m": 107485.38,
+          "cache_write_1h": 42994.15,
+          "cache_read": 15674.95
+        },
+        "list_cost_usd": 226614.93
+      },
+      {
+        "model_id": "claude-haiku-5-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 3358918011,
+          "output": 839727749,
+          "cache_write_5m": 10748537635,
+          "cache_write_1h": 2687134409,
+          "cache_read": 39187376795
+        },
+        "list_cost_by_class": {
+          "input": 1007.68,
+          "output": 1259.59,
+          "cache_write_5m": 4030.7,
+          "cache_write_1h": 1612.28,
+          "cache_read": 1175.62
+        },
+        "list_cost_usd": 9085.87
+      }
+    ],
+    "list_cost_usd": 803357.79,
+    "list_cost_by_class": {
+      "input": 95057.38,
+      "output": 118821.48,
+      "cache_write_5m": 380229.52,
+      "cache_write_1h": 152091.81,
+      "cache_read": 56037.95,
+      "web": 1119.66
+    },
+    "cost_by_billing_model": {
+      "api": {
+        "total_usd": 803357.79,
+        "basis": "Every token at API list price, plus web search"
+      },
+      "team": {
+        "total_usd": 240000.0,
+        "basis": "2400 seat-months × $100 (premium, billed annually); usage beyond plan limits not estimated",
+        "seat_months": 2400,
+        "seat_price_usd": 100.0,
+        "extra_usage": "not_estimated"
+      },
+      "enterprise": {
+        "total_usd": 851357.79,
+        "basis": "2400 seat-months × $20 (billed annually), plus usage at API list price",
+        "seat_months": 2400,
+        "seat_price_usd": 20.0
+      }
+    },
+    "headline": {
+      "billing_model": "enterprise",
+      "total_usd": 851357.79
+    },
+    "leverage_ratio": 3.35,
+    "assumptions": {
+      "usage_profile": {
+        "profile_id": "vendor-figure-sample-v1",
+        "kind": "vendor_figure",
+        "label": "Anthropic-published typical cost (vendor figure): tokens derived from about $13 per developer per active day, not measured usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 454853,
+          "output": 227426,
+          "cache_write_5m": 727765,
+          "cache_write_1h": 1091647,
+          "cache_read": 12887500
+        },
+        "web_search_per_active_day": 3.0324,
+        "active_days_per_week": 3.5503,
+        "cache_hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        },
+        "source": {
+          "publisher": "Anthropic",
+          "title": "Manage costs effectively (Claude Code docs)",
+          "url": "https://code.claude.com/docs/en/costs",
+          "quote": "around $13 per developer per active day and $150-250 per developer per month",
+          "page_date": null,
+          "retrieved_on": "2026-11-18",
+          "basis": "A vendor figure: the page gives the average across enterprise deployments. It doesn't state its method, sample size, models or whether the cost is at list price."
+        },
+        "conversion": {
+          "from_profile": "illustrative-sample-v1",
+          "price_book_version": "anthropic-2026-11-16",
+          "target_cost_per_active_day_usd": 13,
+          "from_cost_per_active_day_usd": 8.57,
+          "scale_factor": 1.5162,
+          "cost_per_active_day_usd": 13.0,
+          "target_cost_per_month_usd": [
+            150,
+            250
+          ],
+          "cost_per_month_usd": 200.0,
+          "method": [
+            "Price one active developer-day of the illustrative sample profile (illustrative-sample-v1) at list price on price book anthropic-2026-11-16, with its own model mix and cache behaviour: $8.57 ($8.5742 before rounding).",
+            "Scale every token class and web search by 13 ÷ 8.5742 = 1.5162, rounded to whole tokens, so the same day costs $13.00.",
+            "Active days per week: the midpoint of $150-250 a month is $200; $200 ÷ $13 a day ÷ 52/12 weeks a month = 3.5503. That makes $200.00 a month."
+          ],
+          "assumptions": [
+            "Anthropic publishes a cost, not tokens. The split across token classes, the cache behaviour and the model mix are the illustrative sample profile's: invented numbers, not anyone's usage. A cheaper mix would turn the same cost into more tokens.",
+            "The figure is taken to be at list price. The page doesn't say, and it doesn't state its method, sample size or models.",
+            "Active days per week are derived, not published. They assume the daily and monthly figures describe the same developers on the same price basis.",
+            "The $13 holds at this profile's own model mix and cache behaviour on anthropic-2026-11-16. A request that sets its own mix or cache keeps these tokens and prices them its way, so its cost per day differs, as it does on a later price book.",
+            "Not measured usage and not a forecast: tokens consistent with the published cost under these assumptions."
+          ]
+        }
+      },
+      "notes": [
+        "Usage is derived from a vendor's published average cost, not measured: Anthropic gives about $13 per developer per active day (Manage costs effectively (Claude Code docs), https://code.claude.com/docs/en/costs; the page has no date; retrieved 2026-11-18). The conversion to tokens and its assumptions are in usage_profile.conversion. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    },
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27"
+  },
+  "maximum_mix": {
+    "inputs": {
+      "team_size": 1000,
+      "duration_weeks": 104,
+      "billing_model": "api",
+      "team_plan": {
+        "seat_type": "premium",
+        "billing_cycle": "monthly"
+      },
+      "model_mix": {
+        "claude-fable-5-2": 0.1,
+        "claude-fable-5-1": 0.1,
+        "claude-opus-5-5": 0.1,
+        "claude-opus-5": 0.1,
+        "claude-opus-4-8": 0.1,
+        "claude-sonnet-5-5": 0.1,
+        "claude-sonnet-5": 0.1,
+        "claude-sonnet-4-6": 0.1,
+        "claude-haiku-5-5": 0.1,
+        "claude-haiku-4-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757
+      },
+      "usage_profile": "vendor_figure"
+    },
+    "tokens_by_class": {
+      "input": 167945919014,
+      "output": 83972774891,
+      "cache_write_5m": 268713544268,
+      "cache_write_1h": 403070131786,
+      "cache_read": 4758467090000
+    },
+    "by_model": [
+      {
+        "model_id": "claude-fable-5-2",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 16794591901,
+          "output": 8397277489,
+          "cache_write_5m": 26871354427,
+          "cache_write_1h": 40307013179,
+          "cache_read": 475846709000
+        },
+        "list_cost_by_class": {
+          "input": 134356.74,
+          "output": 335891.1,
+          "cache_write_5m": 268713.54,
+          "cache_write_1h": 644912.21,
+          "cache_read": 95169.34
+        },
+        "list_cost_usd": 1479042.93
+      },
+      {
+        "model_id": "claude-fable-5-1",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 16794591901,
+          "output": 8397277489,
+          "cache_write_5m": 26871354427,
+          "cache_write_1h": 40307013179,
+          "cache_read": 475846709000
+        },
+        "list_cost_by_class": {
+          "input": 167945.92,
+          "output": 419863.87,
+          "cache_write_5m": 335891.93,
+          "cache_write_1h": 806140.26,
+          "cache_read": 118961.68
+        },
+        "list_cost_usd": 1848803.66
+      },
+      {
+        "model_id": "claude-opus-5-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 16794591901,
+          "output": 8397277489,
+          "cache_write_5m": 26871354427,
+          "cache_write_1h": 40307013179,
+          "cache_read": 475846709000
+        },
+        "list_cost_by_class": {
+          "input": 67178.37,
+          "output": 167945.55,
+          "cache_write_5m": 134356.77,
+          "cache_write_1h": 322456.11,
+          "cache_read": 95169.34
+        },
+        "list_cost_usd": 787106.14
+      },
+      {
+        "model_id": "claude-opus-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 16794591901,
+          "output": 8397277489,
+          "cache_write_5m": 26871354427,
+          "cache_write_1h": 40307013179,
+          "cache_read": 475846709000
+        },
+        "list_cost_by_class": {
+          "input": 83972.96,
+          "output": 209931.94,
+          "cache_write_5m": 167945.97,
+          "cache_write_1h": 403070.13,
+          "cache_read": 237923.35
+        },
+        "list_cost_usd": 1102844.35
+      },
+      {
+        "model_id": "claude-opus-4-8",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 16794591901,
+          "output": 8397277489,
+          "cache_write_5m": 26871354427,
+          "cache_write_1h": 40307013179,
+          "cache_read": 475846709000
+        },
+        "list_cost_by_class": {
+          "input": 83972.96,
+          "output": 209931.94,
+          "cache_write_5m": 167945.97,
+          "cache_write_1h": 403070.13,
+          "cache_read": 237923.35
+        },
+        "list_cost_usd": 1102844.35
+      },
+      {
+        "model_id": "claude-sonnet-5-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 16794591901,
+          "output": 8397277489,
+          "cache_write_5m": 26871354427,
+          "cache_write_1h": 40307013179,
+          "cache_read": 475846709000
+        },
+        "list_cost_by_class": {
+          "input": 33589.18,
+          "output": 83972.77,
+          "cache_write_5m": 67178.39,
+          "cache_write_1h": 161228.05,
+          "cache_read": 47584.67
+        },
+        "list_cost_usd": 393553.07
+      },
+      {
+        "model_id": "claude-sonnet-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 16794591901,
+          "output": 8397277489,
+          "cache_write_5m": 26871354427,
+          "cache_write_1h": 40307013179,
+          "cache_read": 475846709000
+        },
+        "list_cost_by_class": {
+          "input": 33589.18,
+          "output": 83972.77,
+          "cache_write_5m": 67178.39,
+          "cache_write_1h": 161228.05,
+          "cache_read": 95169.34
+        },
+        "list_cost_usd": 441137.74
+      },
+      {
+        "model_id": "claude-sonnet-4-6",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 16794591901,
+          "output": 8397277489,
+          "cache_write_5m": 26871354427,
+          "cache_write_1h": 40307013179,
+          "cache_read": 475846709000
+        },
+        "list_cost_by_class": {
+          "input": 50383.78,
+          "output": 125959.16,
+          "cache_write_5m": 100767.58,
+          "cache_write_1h": 241842.08,
+          "cache_read": 142754.01
+        },
+        "list_cost_usd": 661706.61
+      },
+      {
+        "model_id": "claude-haiku-5-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 16794591901,
+          "output": 8397277489,
+          "cache_write_5m": 26871354427,
+          "cache_write_1h": 40307013179,
+          "cache_read": 475846709000
+        },
+        "list_cost_by_class": {
+          "input": 5038.38,
+          "output": 12595.92,
+          "cache_write_5m": 10076.76,
+          "cache_write_1h": 24184.21,
+          "cache_read": 14275.4
+        },
+        "list_cost_usd": 66170.66
+      },
+      {
+        "model_id": "claude-haiku-4-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 16794591901,
+          "output": 8397277489,
+          "cache_write_5m": 26871354427,
+          "cache_write_1h": 40307013179,
+          "cache_read": 475846709000
+        },
+        "list_cost_by_class": {
+          "input": 16794.59,
+          "output": 41986.39,
+          "cache_write_5m": 33589.19,
+          "cache_write_1h": 80614.03,
+          "cache_read": 47584.67
+        },
+        "list_cost_usd": 220568.87
+      }
+    ],
+    "list_cost_usd": 8114974.94,
+    "list_cost_by_class": {
+      "input": 676822.05,
+      "output": 1692051.41,
+      "cache_write_5m": 1353644.48,
+      "cache_write_1h": 3248745.26,
+      "cache_read": 1132515.17,
+      "web": 11196.57
+    },
+    "cost_by_billing_model": {
+      "api": {
+        "total_usd": 8114974.94,
+        "basis": "Every token at API list price, plus web search"
+      },
+      "team": {
+        "total_usd": 3000000.0,
+        "basis": "24000 seat-months × $125 (premium, billed monthly); usage beyond plan limits not estimated",
+        "seat_months": 24000,
+        "seat_price_usd": 125.0,
+        "extra_usage": "not_estimated"
+      },
+      "enterprise": {
+        "total_usd": 8594974.94,
+        "basis": "24000 seat-months × $20 (billed annually), plus usage at API list price",
+        "seat_months": 24000,
+        "seat_price_usd": 20.0
+      }
+    },
+    "headline": {
+      "billing_model": "api",
+      "total_usd": 8114974.94
+    },
+    "leverage_ratio": 2.7,
+    "assumptions": {
+      "usage_profile": {
+        "profile_id": "vendor-figure-sample-v1",
+        "kind": "vendor_figure",
+        "label": "Anthropic-published typical cost (vendor figure): tokens derived from about $13 per developer per active day, not measured usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 454853,
+          "output": 227426,
+          "cache_write_5m": 727765,
+          "cache_write_1h": 1091647,
+          "cache_read": 12887500
+        },
+        "web_search_per_active_day": 3.0324,
+        "active_days_per_week": 3.5503,
+        "cache_hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        },
+        "source": {
+          "publisher": "Anthropic",
+          "title": "Manage costs effectively (Claude Code docs)",
+          "url": "https://code.claude.com/docs/en/costs",
+          "quote": "around $13 per developer per active day and $150-250 per developer per month",
+          "page_date": null,
+          "retrieved_on": "2026-11-18",
+          "basis": "A vendor figure: the page gives the average across enterprise deployments. It doesn't state its method, sample size, models or whether the cost is at list price."
+        },
+        "conversion": {
+          "from_profile": "illustrative-sample-v1",
+          "price_book_version": "anthropic-2026-11-16",
+          "target_cost_per_active_day_usd": 13,
+          "from_cost_per_active_day_usd": 8.57,
+          "scale_factor": 1.5162,
+          "cost_per_active_day_usd": 13.0,
+          "target_cost_per_month_usd": [
+            150,
+            250
+          ],
+          "cost_per_month_usd": 200.0,
+          "method": [
+            "Price one active developer-day of the illustrative sample profile (illustrative-sample-v1) at list price on price book anthropic-2026-11-16, with its own model mix and cache behaviour: $8.57 ($8.5742 before rounding).",
+            "Scale every token class and web search by 13 ÷ 8.5742 = 1.5162, rounded to whole tokens, so the same day costs $13.00.",
+            "Active days per week: the midpoint of $150-250 a month is $200; $200 ÷ $13 a day ÷ 52/12 weeks a month = 3.5503. That makes $200.00 a month."
+          ],
+          "assumptions": [
+            "Anthropic publishes a cost, not tokens. The split across token classes, the cache behaviour and the model mix are the illustrative sample profile's: invented numbers, not anyone's usage. A cheaper mix would turn the same cost into more tokens.",
+            "The figure is taken to be at list price. The page doesn't say, and it doesn't state its method, sample size or models.",
+            "Active days per week are derived, not published. They assume the daily and monthly figures describe the same developers on the same price basis.",
+            "The $13 holds at this profile's own model mix and cache behaviour on anthropic-2026-11-16. A request that sets its own mix or cache keeps these tokens and prices them its way, so its cost per day differs, as it does on a later price book.",
+            "Not measured usage and not a forecast: tokens consistent with the published cost under these assumptions."
+          ]
+        }
+      },
+      "notes": [
+        "Usage is derived from a vendor's published average cost, not measured: Anthropic gives about $13 per developer per active day (Manage costs effectively (Claude Code docs), https://code.claude.com/docs/en/costs; the page has no date; retrieved 2026-11-18). The conversion to tokens and its assumptions are in usage_profile.conversion. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    },
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27"
+  }
+}

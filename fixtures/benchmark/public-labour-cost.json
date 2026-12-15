@@ -1,0 +1,24 @@
+{
+  "_comment": "The public figures behind the value form's default developer cost (app/buy.js, BENCHMARK). Pulled from the sources' own APIs on 2026-11-18; tests/test_buy_value.py checks the script against this file, so a changed figure here without the script (or the other way round) fails. To refresh: re-run the three URLs, update this file and BENCHMARK together, and say so in the pull request.",
+  "retrieved_on": "2026-11-18",
+  "year": 2025,
+  "hourly_labour_cost": {
+    "source": "Eurostat, Labour cost levels by NACE Rev. 2 activity (lc_lci_lev): total labour cost (D1_D4_MD5) per hour worked, information and communication (NACE J), EU27",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_lci_lev?format=JSON&lang=EN&lcstruct=D1_D4_MD5&nace_r2=J&unit=EUR&geo=EU27_2020&time=2025",
+    "table_updated": "2026-04-23",
+    "eur_per_hour": 48.2,
+    "earlier_years_eur_per_hour": { "2022": 41.8, "2023": 44.0, "2024": 46.3 }
+  },
+  "hours_worked": {
+    "source": "Eurostat, Employment by main industry, national accounts (nama_10_a10_e): hours worked and persons for employees (SAL_DC), information and communication (NACE J), EU27",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10_e?format=JSON&lang=EN&na_item=SAL_DC&nace_r2=J&geo=EU27_2020&time=2025&unit=THS_HW&unit=THS_PER",
+    "table_updated": "2026-10-21",
+    "thousand_hours": 11210067,
+    "thousand_employees": 6697.64
+  },
+  "exchange_rate": {
+    "source": "European Central Bank, euro foreign exchange reference rate, US dollar per euro, annual average",
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/A.USD.EUR.SP00.A?startPeriod=2025&endPeriod=2025&format=csvdata",
+    "usd_per_eur": 1.1299831372549
+  }
+}

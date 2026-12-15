@@ -1,0 +1,60 @@
+{
+  "_comment": "Sample data. Request bodies for POST /v1/estimate: every billing model, both seat types and both billing cycles appear at least once. Invented team sizes and periods. expected.json holds the answers on the illustrative-sample-v1 profile; expected_vendor_figure.json the answers to the same bodies with \"usage_profile\": \"vendor_figure\" added.",
+  "default": {
+    "team_size": 5,
+    "duration_weeks": 12
+  },
+  "small": {
+    "team_size": 1,
+    "duration_weeks": 1,
+    "billing_model": "api",
+    "team_plan": {
+      "seat_type": "standard",
+      "billing_cycle": "monthly"
+    }
+  },
+  "team_standard_annual": {
+    "team_size": 25,
+    "duration_weeks": 26,
+    "billing_model": "team",
+    "team_plan": {
+      "seat_type": "standard",
+      "billing_cycle": "annual"
+    }
+  },
+  "enterprise_own_mix": {
+    "team_size": 200,
+    "duration_weeks": 52,
+    "billing_model": "enterprise",
+    "team_plan": {
+      "seat_type": "premium",
+      "billing_cycle": "annual"
+    },
+    "model_mix": {
+      "claude-opus-5-5": 0.5,
+      "claude-sonnet-5-5": 0.4,
+      "claude-haiku-5-5": 0.1
+    },
+    "cache": {
+      "hit_rate": 0.7,
+      "write_1h_share": 0.2
+    }
+  },
+  "maximum_mix": {
+    "team_size": 1000,
+    "duration_weeks": 104,
+    "billing_model": "api",
+    "model_mix": {
+      "claude-fable-5-2": 0.1,
+      "claude-fable-5-1": 0.1,
+      "claude-opus-5-5": 0.1,
+      "claude-opus-5": 0.1,
+      "claude-opus-4-8": 0.1,
+      "claude-sonnet-5-5": 0.1,
+      "claude-sonnet-5": 0.1,
+      "claude-sonnet-4-6": 0.1,
+      "claude-haiku-5-5": 0.1,
+      "claude-haiku-4-5": 0.1
+    }
+  }
+}

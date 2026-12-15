@@ -1,0 +1,1587 @@
+openapi: 3.1.0
+info:
+  title: Espeo AI SDLC Cost API
+  version: 0.2.0
+  summary: LLM token prices, AI-assisted development cost estimates and value results, paid per call with x402 v2.
+  description: |
+    Paid routes use x402 v2 over HTTP (scheme `exact`, USDC on Base Sepolia `eip155:84532`).
+
+    1. Call a paid route without payment. You get `402` with a `PAYMENT-REQUIRED` header
+       (base64 JSON `PaymentRequired`).
+    2. Sign an EIP-3009 authorization for one of its `accepts` entries and repeat the call
+       with a `PAYMENT-SIGNATURE` header (base64 JSON `PaymentPayload`).
+    3. On success you get `200`, the body, and a `PAYMENT-RESPONSE` header
+       (base64 JSON `SettlementResponse`) with the transaction hash.
+
+    You are charged only when the response status is below 400. Prices are flat per route;
+    query parameters and bodies never change them. See `GET /v1/meta` before paying.
+
+    One exception: a signed payment can be settled by whoever holds it until its `validBefore`.
+    If the API's settlement wasn't confirmed (a `402` whose `PAYMENT-RESPONSE` has
+    `errorReason: settlement_unconfirmed`), or no answer came after you signed, the payment may
+    have settled. Check `authorizationState(payer, nonce)` on the USDC contract before paying
+    again; the guide at `/guide` shows how.
+
+    Testnet only: payments use test USDC on Base Sepolia, which has no real value.
+servers:
+  - url: http://localhost:4021
+    description: Local
+tags:
+  - name: free
+    description: No payment needed
+  - name: paid
+    description: Paid per call with x402
+
+paths:
+  /health:
+    get:
+      tags: [free]
+      operationId: getHealth
+      summary: Liveness check
+      responses:
+        "200":
+          description: Service is up
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    const: ok
+
+  /v1/meta:
+    get:
+      tags: [free]
+      operationId: getMeta
+      summary: What the paid routes cost and which data versions they serve
+      responses:
+        "200":
+          description: Service metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Meta"
+
+  /v1/token-prices:
+    get:
+      tags: [paid]
+      operationId: getTokenPrices
+      summary: Snapshot of LLM list prices in USD per 1M tokens
+      description: |
+        A dated snapshot of list prices, derived from public price data (models.dev and vendor
+        pricing pages) and normalised to USD per 1M tokens. Not live vendor data: `snapshot_date`
+        and the `Snapshot-Date` header say which snapshot you got.
+        An unknown or invalid query parameter returns 422 and is not charged. Filters that
+        match no row return 404 and are not charged.
+      security:
+        - x402: []
+      x-x402:
+        scheme: exact
+        network: eip155:84532
+        asset: "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
+        price_usd: "0.01"
+        amount: "10000"
+      parameters:
+        - name: vendor
+          in: query
+          description: Comma-separated vendor filter, e.g. `anthropic,openai`
+          schema:
+            type: string
+            pattern: "^[A-Za-z0-9_.-]+(,[A-Za-z0-9_.-]+)*$"
+            maxLength: 200
+        - name: model
+          in: query
+          description: Case-insensitive substring match on `model_id`
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+        - name: include_stale
+          in: query
+          description: Include rows last observed 14 or more days before the snapshot
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: Paid and settled
+          headers:
+            PAYMENT-RESPONSE:
+              $ref: "#/components/headers/PaymentResponse"
+            Snapshot-Date:
+              description: The `snapshot_date` of the snapshot served
+              schema:
+                type: string
+                format: date
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenPriceSnapshot"
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+        "404":
+          description: |
+            The filters match no row, so there is no report to sell. Not charged: the API
+            answers before settling. Check the vendor or model, or set `include_stale`.
+          headers:
+            Snapshot-Date:
+              description: The snapshot the filters were applied to
+              schema:
+                type: string
+                format: date
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NoPricesMatch"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+        "502":
+          $ref: "#/components/responses/FacilitatorError"
+        "503":
+          $ref: "#/components/responses/DataUnavailable"
+
+  /v1/estimate:
+    post:
+      tags: [paid]
+      operationId: createEstimate
+      summary: AI-assisted development cost for a team over time, under each Claude billing model
+      description: |
+        Deterministic: the same body and `price_book_version` give the same result.
+        An invalid body returns 422 and is not charged. Unknown fields are rejected.
+        `usage_profile: vendor_figure` estimates on "generally accepted usage": a profile derived
+        from Anthropic's published average cost (a vendor figure, not measured usage). The result
+        then names the source and publishes the conversion in `assumptions.usage_profile`.
+        The calculation runs in an internal estimate service (SPEC.md §6); its 422 is passed on
+        unchanged, and its failure or timeout gives 502 or 503.
+      security:
+        - x402: []
+      x-x402:
+        scheme: exact
+        network: eip155:84532
+        asset: "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
+        price_usd: "0.05"
+        amount: "50000"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EstimateRequest"
+            example:
+              team_size: 8
+              duration_weeks: 13
+              billing_model: team
+              team_plan:
+                seat_type: premium
+                billing_cycle: monthly
+              model_mix:
+                claude-opus-5-5: 0.6
+                claude-sonnet-5-5: 0.4
+              cache:
+                hit_rate: 0.95
+                write_1h_share: 0.75
+      responses:
+        "200":
+          description: Paid and settled
+          headers:
+            PAYMENT-RESPONSE:
+              $ref: "#/components/headers/PaymentResponse"
+            Price-Book-Version:
+              description: The `price_book_version` the estimate used
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EstimateResponse"
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+        "502":
+          $ref: "#/components/responses/FacilitatorError"
+        "503":
+          $ref: "#/components/responses/DataUnavailable"
+
+  /v1/value:
+    post:
+      tags: [paid]
+      operationId: createValue
+      summary: What a team costs without AI and with AI-assisted development, and the break-even multiplier
+      description: |
+        Is AI-assisted development worth it for your team? Send the team, the period and what one
+        developer costs you per month. You get the team's cost without AI (the baseline) and, with
+        AI, the developers needed, the AI cost under API, Team and Enterprise, the total cost and the
+        saving or extra output, at the public low, mid and high multipliers (and your own, if you
+        send one), plus the break-even multiplier. Not a forecast.
+
+        `developer_cost_usd_per_month` is required and has no default: it is your own figure. The
+        figures in the examples are illustrative, not anyone's rates.
+
+        Deterministic: the same body, `price_book_version` and `evidence_version` give the same
+        result. An invalid body returns 422 and is not charged. Unknown fields are rejected. The
+        calculation runs in the internal estimate service (SPEC.md §6); its 422 is passed on
+        unchanged, and its failure or timeout gives 502 or 503.
+      security:
+        - x402: []
+      x-x402:
+        scheme: exact
+        network: eip155:84532
+        asset: "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
+        price_usd: "0.06"
+        amount: "60000"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ValueRequest"
+            examples:
+              defaults:
+                summary: A 6-person team at the defaults (12 weeks, same output, public mid, Team)
+                value:
+                  team_size: 6
+                  developer_cost_usd_per_month: 10000
+              custom_ratio:
+                summary: Your own multiplier, here 12 developers against 4 (3×)
+                value:
+                  team_size: 12
+                  duration_weeks: 26
+                  billing_model: api
+                  developer_cost_usd_per_month: 8000
+                  multiplier:
+                    source: custom
+                    value: 3
+              share_and_speedup:
+                summary: A multiplier from the share of work AI affects and the speed-up on it
+                value:
+                  team_size: 8
+                  duration_weeks: 13
+                  billing_model: enterprise
+                  developer_cost_usd_per_month: 6000
+                  mode: same_team
+                  multiplier:
+                    source: custom
+                    share: 0.35
+                    speedup: 2
+                  usage_intensity: 1.5
+                  ramp_up_weeks: 4
+      responses:
+        "200":
+          description: Paid and settled
+          headers:
+            PAYMENT-RESPONSE:
+              $ref: "#/components/headers/PaymentResponse"
+            Price-Book-Version:
+              description: The `price_book_version` the AI cost used
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValueResponse"
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+        "502":
+          $ref: "#/components/responses/FacilitatorError"
+        "503":
+          $ref: "#/components/responses/DataUnavailable"
+
+components:
+  securitySchemes:
+    x402:
+      type: apiKey
+      in: header
+      name: PAYMENT-SIGNATURE
+      description: |
+        Not a key: a base64-encoded x402 v2 `PaymentPayload`, signed per call by the payer's
+        wallet for one entry of the 402 response's `accepts`. Use an x402 client
+        (Python `x402HttpxClient`, TypeScript `@x402/fetch`) rather than building it by hand.
+
+  headers:
+    PaymentRequired:
+      description: Base64-encoded JSON `PaymentRequired` (decoded shape below)
+      schema:
+        type: string
+        contentEncoding: base64
+        contentMediaType: application/json
+        contentSchema:
+          $ref: "#/components/schemas/PaymentRequired"
+    PaymentResponse:
+      description: Base64-encoded JSON `SettlementResponse` (decoded shape below)
+      schema:
+        type: string
+        contentEncoding: base64
+        contentMediaType: application/json
+        contentSchema:
+          $ref: "#/components/schemas/SettlementResponse"
+
+  responses:
+    PaymentRequired:
+      description: |
+        Payment missing or invalid (`PAYMENT-REQUIRED` set), or settlement failed
+        (`PAYMENT-RESPONSE` set with `success: false`). Normally not charged. If
+        `PAYMENT-RESPONSE` has a `transaction`, check its receipt. If its `errorReason` is
+        `settlement_unconfirmed`, the facilitator never confirmed the settlement and the
+        payment may have settled: the body is a `SettlementUnconfirmed` naming the payment
+        to check on chain.
+      headers:
+        PAYMENT-REQUIRED:
+          $ref: "#/components/headers/PaymentRequired"
+        PAYMENT-RESPONSE:
+          $ref: "#/components/headers/PaymentResponse"
+      content:
+        application/json:
+          schema:
+            anyOf:
+              - $ref: "#/components/schemas/ErrorMessage"
+              - $ref: "#/components/schemas/SettlementUnconfirmed"
+    ValidationError:
+      description: Request validation failed (FastAPI default shape). Not charged.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/HTTPValidationError"
+    ServerError:
+      description: Unexpected server error. Not charged.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorMessage"
+    FacilitatorError:
+      description: |
+        The facilitator returned an invalid response to `/verify` or `/supported`, so nothing
+        was settled. Not charged. An invalid `/settle` response is a `402` with
+        `settlement_unconfirmed` instead.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorMessage"
+    DataUnavailable:
+      description: No snapshot or price book could be loaded. Not charged.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorMessage"
+
+  schemas:
+    # ---------- x402 v2 wire types (decoded header contents) ----------
+    PaymentRequired:
+      type: object
+      required: [x402Version, resource, accepts]
+      properties:
+        x402Version:
+          type: integer
+          const: 2
+        error:
+          type: string
+        resource:
+          $ref: "#/components/schemas/ResourceInfo"
+        accepts:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/PaymentRequirements"
+        extensions:
+          type: object
+    ResourceInfo:
+      type: object
+      required: [url]
+      properties:
+        url:
+          type: string
+          format: uri
+        description:
+          type: string
+        mimeType:
+          type: string
+        serviceName:
+          type: string
+          maxLength: 32
+        tags:
+          type: array
+          maxItems: 5
+          items:
+            type: string
+            maxLength: 32
+    PaymentRequirements:
+      type: object
+      required: [scheme, network, amount, asset, payTo, maxTimeoutSeconds]
+      properties:
+        scheme:
+          type: string
+          const: exact
+        network:
+          type: string
+          description: CAIP-2 network id
+          examples: ["eip155:84532"]
+        amount:
+          type: string
+          description: Atomic USDC units (6 decimals); "10000" = $0.01
+          pattern: "^[0-9]+$"
+        asset:
+          type: string
+          examples: ["0x036CbD53842c5426634e7929541eC2318f3dCF7e"]
+        payTo:
+          type: string
+        maxTimeoutSeconds:
+          type: integer
+          examples: [300]
+        extra:
+          type: object
+          examples:
+            - name: USDC
+              version: "2"
+    SettlementResponse:
+      type: object
+      required: [success, transaction, network]
+      properties:
+        success:
+          type: boolean
+        errorReason:
+          type: string
+          examples: [settle_exact_failed_onchain, settlement_pending, settlement_unconfirmed]
+        errorMessage:
+          type: string
+          description: Only when `success` is `false`, and only from some facilitators, or for `settlement_unconfirmed`
+        payer:
+          type: string
+        transaction:
+          type: string
+          description: Transaction hash; empty string when nothing was broadcast
+        network:
+          type: string
+        amount:
+          type: string
+
+    NoPricesMatch:
+      type: object
+      required: [error, filters, snapshot_date]
+      properties:
+        error:
+          type: string
+          const: No prices match these filters
+        filters:
+          type: object
+          description: The filters as the API read them
+          required: [vendor, model, include_stale]
+          properties:
+            vendor:
+              type: [string, "null"]
+            model:
+              type: [string, "null"]
+            include_stale:
+              type: boolean
+        snapshot_date:
+          type: string
+          format: date
+      examples:
+        - error: No prices match these filters
+          filters: {vendor: nosuchvendor, model: null, include_stale: false}
+          snapshot_date: "2026-11-19"
+
+    SettlementUnconfirmed:
+      type: object
+      description: |
+        The body of a 402 whose settlement the facilitator never confirmed: it timed out, the
+        connection was lost, it answered with a server error, or its answer wasn't a valid
+        settlement result. The payment may have settled.
+        It settled if `authorizationState(payer, nonce)` on `asset` is true. If it is still
+        false after `valid_before`, it never will. Not retried by the API.
+      required: [error, reason, network, asset, pay_to]
+      properties:
+        error:
+          type: string
+        reason:
+          type: string
+          const: settlement_unconfirmed
+        payer:
+          type: string
+          description: The `from` of the signed EIP-3009 authorization
+        nonce:
+          type: string
+          description: The authorization's nonce (bytes32, hex)
+        valid_before:
+          type: integer
+          description: The authorization's `validBefore`, in Unix seconds
+        expires_at:
+          type: string
+          format: date-time
+          description: "`valid_before` in UTC"
+        network:
+          type: string
+          examples: ["eip155:84532"]
+        asset:
+          type: string
+          description: The USDC contract to ask
+        pay_to:
+          type: string
+
+    # ---------- free routes ----------
+    Meta:
+      type: object
+      required: [service, api_version, network, asset, pay_to, facilitator_url, routes]
+      properties:
+        service:
+          type: string
+          examples: [Espeo AI SDLC Cost API]
+        api_version:
+          type: string
+          const: v1
+        network:
+          type: string
+          examples: ["eip155:84532"]
+        asset:
+          type: string
+        pay_to:
+          type: string
+        facilitator_url:
+          type: string
+          format: uri
+        routes:
+          type: array
+          items:
+            $ref: "#/components/schemas/PaidRoute"
+        snapshot_date:
+          type: [string, "null"]
+          format: date
+        price_book_version:
+          type: [string, "null"]
+        estimate_models:
+          type: array
+          description: Model ids accepted in `model_mix`, undated, from the price-book version in use
+          items:
+            type: string
+        profile_id:
+          type: [string, "null"]
+          description: The usage profile `/v1/estimate` and `/v1/value` run on by default
+          examples: [illustrative-sample-v1]
+        usage_profiles:
+          type: [object, "null"]
+          description: The profile id behind each `usage_profile` a request may name
+          additionalProperties:
+            type: string
+          examples:
+            - reference: illustrative-sample-v1
+              vendor_figure: vendor-figure-sample-v1
+        evidence_version:
+          type: [string, "null"]
+          description: The public evidence `/v1/value` runs on
+          examples: [public-2026-11-12]
+    PaidRoute:
+      type: object
+      required: [method, path, price_usd, amount, available]
+      properties:
+        method:
+          type: string
+          enum: [GET, POST]
+        path:
+          type: string
+        price_usd:
+          type: string
+          examples: ["0.01"]
+        amount:
+          type: string
+          examples: ["10000"]
+        available:
+          type: boolean
+          description: False until the route's stage ships
+        description:
+          type: string
+
+    # ---------- GET /v1/token-prices ----------
+    TokenPriceSnapshot:
+      type: object
+      required: [api_version, kind, snapshot_date, generated_at, unit, normalisation, sources, count, items]
+      properties:
+        api_version:
+          type: string
+          const: v1
+        kind:
+          type: string
+          const: derived
+        snapshot_date:
+          type: string
+          format: date
+        generated_at:
+          type: string
+          format: date-time
+        unit:
+          type: string
+          const: USD per 1M tokens
+        normalisation:
+          type: string
+          const: token-prices-v1
+        sources:
+          type: array
+          items:
+            $ref: "#/components/schemas/Source"
+        count:
+          type: integer
+          minimum: 0
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/TokenPrice"
+    Source:
+      type: object
+      required: [id, url, retrieved_at]
+      properties:
+        id:
+          type: string
+          enum: [models.dev, anthropic]
+        url:
+          type: string
+          format: uri
+        retrieved_at:
+          type: string
+          format: date-time
+    TokenPrice:
+      type: object
+      required: [vendor, provider_id, model_id, publisher, serving_mode, context_tier, usd_per_1m, confidence, source_urls, first_seen, is_stale]
+      properties:
+        vendor:
+          type: string
+          examples: [anthropic]
+        provider_id:
+          type: string
+          examples: [anthropic_global]
+        model_id:
+          type: string
+          examples: [claude-opus-5-5]
+        publisher:
+          type: string
+        serving_mode:
+          type: string
+          examples: [on_demand_global, batch]
+        context_tier:
+          type: string
+          enum: [default, le_threshold, gt_threshold]
+        context_threshold_tokens:
+          type: [integer, "null"]
+        usd_per_1m:
+          $ref: "#/components/schemas/UsdPer1M"
+        confidence:
+          type: string
+          enum: [verified, single_source]
+        sources_agree:
+          type: [boolean, "null"]
+        source_urls:
+          type: array
+          items:
+            type: string
+            format: uri
+        first_seen:
+          type: string
+          format: date
+          description: First snapshot showing this price, not the vendor's effective date
+        is_stale:
+          type: boolean
+      example:
+        vendor: anthropic
+        provider_id: anthropic_global
+        model_id: claude-opus-5-5
+        publisher: anthropic
+        serving_mode: on_demand_global
+        context_tier: default
+        context_threshold_tokens: null
+        usd_per_1m:
+          input: 4
+          output: 20
+          cache_read: 0.2
+          cache_write_5m: 5
+          cache_write_1h: 8
+          reasoning: null
+        confidence: verified
+        sources_agree: true
+        source_urls: ["https://platform.claude.com/docs/en/about-claude/pricing"]
+        first_seen: "2026-11-09"
+        is_stale: false
+    UsdPer1M:
+      type: object
+      description: "`null` = not priced; `0` = free"
+      required: [input, output, cache_read, cache_write_5m, cache_write_1h, reasoning]
+      properties:
+        input:
+          type: [number, "null"]
+          minimum: 0
+        output:
+          type: [number, "null"]
+          minimum: 0
+        cache_read:
+          type: [number, "null"]
+          minimum: 0
+        cache_write_5m:
+          type: [number, "null"]
+          minimum: 0
+        cache_write_1h:
+          type: [number, "null"]
+          minimum: 0
+        reasoning:
+          type: [number, "null"]
+          minimum: 0
+
+    # ---------- POST /v1/estimate ----------
+    EstimateRequest:
+      type: object
+      required: [team_size, duration_weeks]
+      additionalProperties: false
+      properties:
+        team_size:
+          type: integer
+          minimum: 1
+          maximum: 1000
+        duration_weeks:
+          type: integer
+          minimum: 1
+          maximum: 104
+        billing_model:
+          $ref: "#/components/schemas/BillingModel"
+        team_plan:
+          $ref: "#/components/schemas/TeamPlan"
+        model_mix:
+          type: object
+          description: |
+            Model id → share of token volume; shares sum to 1 ± 0.001. Any Claude model in the
+            price-book version in use, by the undated id `GET /v1/meta` lists. Default: the usage
+            profile's measured mix, rolled forward to the current model of each family.
+          minProperties: 1
+          maxProperties: 10
+          additionalProperties:
+            type: number
+            exclusiveMinimum: 0
+            maximum: 1
+        cache:
+          $ref: "#/components/schemas/Cache"
+        usage_profile:
+          $ref: "#/components/schemas/UsageProfileName"
+    UsageProfileName:
+      type: string
+      enum: [reference, vendor_figure]
+      default: reference
+      description: |
+        The usage profile to estimate on. `reference`: the default profile the estimate service
+        runs on (in this repository's stub, an illustrative profile with invented numbers).
+        `vendor_figure`: "generally accepted usage", derived from Anthropic's published average
+        cost of about $13 per developer per active day. It is a vendor figure converted to tokens
+        under stated assumptions, not measured usage; the result names the source and publishes
+        the conversion.
+    Cache:
+      type: object
+      description: Cache behaviour. Each field defaults to the usage profile's measured value.
+      additionalProperties: false
+      properties:
+        hit_rate:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Share of prompt tokens (uncached input, cache writes and cache reads) read from cache
+        write_1h_share:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Share of cache writes that use the 1-hour TTL
+    EstimateInputs:
+      type: object
+      description: The request with every default filled in
+      required: [team_size, duration_weeks, billing_model, team_plan, model_mix, cache, usage_profile]
+      properties:
+        team_size:
+          type: integer
+        duration_weeks:
+          type: integer
+        billing_model:
+          $ref: "#/components/schemas/BillingModel"
+        team_plan:
+          type: object
+          required: [seat_type, billing_cycle]
+          properties:
+            seat_type:
+              type: string
+              enum: [standard, premium]
+            billing_cycle:
+              type: string
+              enum: [annual, monthly]
+        model_mix:
+          type: object
+          additionalProperties:
+            type: number
+        cache:
+          type: object
+          required: [hit_rate, write_1h_share]
+          properties:
+            hit_rate:
+              type: number
+            write_1h_share:
+              type: number
+        usage_profile:
+          $ref: "#/components/schemas/UsageProfileName"
+    BillingModel:
+      type: string
+      enum: [api, team, enterprise]
+      default: team
+    TeamPlan:
+      type: object
+      additionalProperties: false
+      properties:
+        seat_type:
+          type: string
+          enum: [standard, premium]
+          default: premium
+        billing_cycle:
+          type: string
+          enum: [annual, monthly]
+          default: monthly
+    TokensByClass:
+      type: object
+      required: [input, output, cache_write_5m, cache_write_1h, cache_read]
+      properties:
+        input:
+          type: integer
+          minimum: 0
+        output:
+          type: integer
+          minimum: 0
+        cache_write_5m:
+          type: integer
+          minimum: 0
+        cache_write_1h:
+          type: integer
+          minimum: 0
+        cache_read:
+          type: integer
+          minimum: 0
+    TokenCostByClass:
+      type: object
+      description: List cost in USD by token class
+      required: [input, output, cache_write_5m, cache_write_1h, cache_read]
+      properties:
+        input:
+          type: number
+        output:
+          type: number
+        cache_write_5m:
+          type: number
+        cache_write_1h:
+          type: number
+        cache_read:
+          type: number
+    ListCostByClass:
+      description: List cost in USD by component; web search is billed per request, not per model
+      allOf:
+        - $ref: "#/components/schemas/TokenCostByClass"
+        - type: object
+          required: [web]
+          properties:
+            web:
+              type: number
+    ModelBreakdown:
+      type: object
+      required: [model_id, share, tokens_by_class, list_cost_by_class, list_cost_usd]
+      properties:
+        model_id:
+          type: string
+        share:
+          type: number
+        tokens_by_class:
+          $ref: "#/components/schemas/TokensByClass"
+        list_cost_by_class:
+          $ref: "#/components/schemas/TokenCostByClass"
+        list_cost_usd:
+          type: number
+    BillingModelCost:
+      type: object
+      required: [total_usd, basis]
+      properties:
+        total_usd:
+          type: number
+        basis:
+          type: string
+          description: One-line explanation, e.g. "104 seat-months × $125"
+        seat_months:
+          type: integer
+        seat_price_usd:
+          type: number
+        extra_usage:
+          type: string
+          const: not_estimated
+    UsageProfile:
+      type: object
+      required: [profile_id, kind, label, window, tokens_per_active_day, web_search_per_active_day, active_days_per_week, cache_hit_rate, write_1h_share, long_prompt_over_tokens, long_prompt_share, measured_mix, roll_forward, model_mix]
+      properties:
+        profile_id:
+          type: string
+          examples: [illustrative-sample-v1]
+        kind:
+          type: string
+          enum: [reference, illustrative, vendor_figure]
+          description: |
+            `reference`: one real developer's measured usage. `illustrative`: invented numbers.
+            `vendor_figure`: derived from a vendor's published average cost, not measured; it
+            carries `source` and `conversion`
+        label:
+          type: string
+        window:
+          type: [object, "null"]
+          description: The dates the profile was measured over; null for an illustrative or vendor-figure profile
+          required: [start, end, days, active_days]
+          properties:
+            start:
+              type: string
+              format: date
+            end:
+              type: string
+              format: date
+            days:
+              type: integer
+            active_days:
+              type: integer
+        tokens_per_active_day:
+          type: object
+          additionalProperties:
+            type: number
+        web_search_per_active_day:
+          type: number
+        active_days_per_week:
+          type: number
+        cache_hit_rate:
+          type: number
+          minimum: 0
+          maximum: 1
+        write_1h_share:
+          type: number
+          minimum: 0
+          maximum: 1
+        long_prompt_over_tokens:
+          type: integer
+          examples: [100000]
+        long_prompt_share:
+          type: number
+          minimum: 0
+          maximum: 1
+        measured_mix:
+          type: [object, "null"]
+          description: Share of token volume by model, as measured; null for an illustrative or vendor-figure profile
+          additionalProperties:
+            type: number
+        roll_forward:
+          type: object
+          description: Each measured model → the current model of its family
+          additionalProperties:
+            type: string
+        model_mix:
+          type: object
+          description: The measured mix rolled forward; the default `model_mix`
+          additionalProperties:
+            type: number
+        source:
+          $ref: "#/components/schemas/ProfileSource"
+        conversion:
+          $ref: "#/components/schemas/ProfileConversion"
+    ProfileSource:
+      type: object
+      description: Where a vendor-figure profile's level comes from. Only on a `vendor_figure` profile
+      required: [publisher, title, url, quote, page_date, retrieved_on, basis]
+      properties:
+        publisher:
+          type: string
+          examples: [Anthropic]
+        title:
+          type: string
+        url:
+          type: string
+          format: uri
+          examples: ["https://code.claude.com/docs/en/costs"]
+        quote:
+          type: string
+          description: The figure in the page's own words, short
+        page_date:
+          type: [string, "null"]
+          format: date
+          description: The page's own date; null when the page has none
+        retrieved_on:
+          type: string
+          format: date
+          description: When the page was read and the figure checked
+        basis:
+          type: string
+          description: What the page says, and doesn't say, about how the figure was made
+    ProfileConversion:
+      type: object
+      description: |
+        How a published cost became tokens, with every assumption. Only on a `vendor_figure`
+        profile. The tokens are consistent with the cost under these assumptions; they are not a
+        measurement.
+      required: [from_profile, price_book_version, target_cost_per_active_day_usd, from_cost_per_active_day_usd, scale_factor, cost_per_active_day_usd, target_cost_per_month_usd, cost_per_month_usd, method, assumptions]
+      properties:
+        from_profile:
+          type: string
+          description: The profile whose token split, cache behaviour and model mix were scaled
+          examples: [illustrative-sample-v1]
+        price_book_version:
+          type: string
+          description: The price book the scaling was done on
+        target_cost_per_active_day_usd:
+          type: number
+          description: The published figure
+          examples: [13]
+        from_cost_per_active_day_usd:
+          type: number
+          description: One active developer-day of `from_profile` at list price
+        scale_factor:
+          type: number
+          description: target ÷ from, applied to every token class
+        cost_per_active_day_usd:
+          type: number
+          description: One active developer-day of this profile at list price, after rounding to whole tokens
+        target_cost_per_month_usd:
+          type: array
+          description: The published monthly range the active days per week come from
+          items:
+            type: number
+        cost_per_month_usd:
+          type: number
+        method:
+          type: array
+          description: The steps, with their numbers
+          items:
+            type: string
+        assumptions:
+          type: array
+          items:
+            type: string
+    EstimateResponse:
+      type: object
+      required: [api_version, inputs, tokens_by_class, by_model, list_cost_usd, list_cost_by_class, cost_by_billing_model, headline, leverage_ratio, assumptions, price_book_version, seat_prices_verified_on, generated_at]
+      properties:
+        api_version:
+          type: string
+          const: v1
+        inputs:
+          $ref: "#/components/schemas/EstimateInputs"
+        tokens_by_class:
+          $ref: "#/components/schemas/TokensByClass"
+        by_model:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModelBreakdown"
+        list_cost_usd:
+          type: number
+          description: API-equivalent list cost including web search
+        list_cost_by_class:
+          $ref: "#/components/schemas/ListCostByClass"
+        cost_by_billing_model:
+          type: object
+          required: [api, team, enterprise]
+          properties:
+            api:
+              $ref: "#/components/schemas/BillingModelCost"
+            team:
+              $ref: "#/components/schemas/BillingModelCost"
+            enterprise:
+              $ref: "#/components/schemas/BillingModelCost"
+        headline:
+          type: object
+          required: [billing_model, total_usd]
+          properties:
+            billing_model:
+              $ref: "#/components/schemas/BillingModel"
+            total_usd:
+              type: number
+        leverage_ratio:
+          type: number
+          description: list_cost_usd ÷ team total
+        assumptions:
+          type: object
+          required: [usage_profile, notes]
+          properties:
+            usage_profile:
+              $ref: "#/components/schemas/UsageProfile"
+            notes:
+              type: array
+              items:
+                type: string
+        price_book_version:
+          type: string
+          examples: [anthropic-2026-10-01]
+        seat_prices_verified_on:
+          type: string
+          format: date
+        generated_at:
+          type: string
+          format: date-time
+
+    # ---------- POST /v1/value ----------
+    ValueRequest:
+      type: object
+      description: |
+        The `/v1/estimate` body, with `duration_weeks` optional (default 12), plus the value fields.
+        Amounts are in USD.
+      required: [team_size, developer_cost_usd_per_month]
+      additionalProperties: false
+      properties:
+        team_size:
+          type: integer
+          minimum: 1
+          maximum: 1000
+          description: Developers on the team today, without AI
+        duration_weeks:
+          type: integer
+          minimum: 1
+          maximum: 104
+          description: The period. Default 12 weeks
+        billing_model:
+          $ref: "#/components/schemas/BillingModel"
+        team_plan:
+          $ref: "#/components/schemas/TeamPlan"
+        model_mix:
+          type: object
+          description: As on `/v1/estimate`
+          minProperties: 1
+          maxProperties: 10
+          additionalProperties:
+            type: number
+            exclusiveMinimum: 0
+            maximum: 1
+        cache:
+          $ref: "#/components/schemas/Cache"
+        usage_profile:
+          $ref: "#/components/schemas/UsageProfileName"
+        developer_cost_usd_per_month:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1000000
+          description: |
+            What one developer costs you per month, fully loaded, in USD. Required: it is your own
+            figure, and there is no default.
+          examples: [10000]
+        mode:
+          type: string
+          enum: [same_output, same_team, same_budget]
+          default: same_output
+          description: |
+            `same_output`: how many developers with AI deliver today's output (⌈N ÷ m⌉).
+            `same_team`: how much more today's team delivers (N × m).
+            `same_budget`: what team today's budget buys with AI, and what it delivers.
+        multiplier:
+          $ref: "#/components/schemas/Multiplier"
+        usage_intensity:
+          type: number
+          minimum: 0.5
+          maximum: 5
+          description: |
+            Tokens per developer relative to the usage profile. Default: tied to the multiplier
+            (k = m), so tokens per unit of output stay the same
+        ramp_up_weeks:
+          type: integer
+          minimum: 0
+          maximum: 26
+          description: Weeks over which the multiplier is reached, linearly from 1. Default 0
+    Multiplier:
+      type: object
+      description: |
+        How much more each developer delivers with AI. Default: the public mid level.
+        `public` takes `level`. `custom` is your own figure and takes `value`, or `share` and
+        `speedup` (m = 1 ÷ ((1 − share) + share ÷ speedup), at most 5); results that use it are
+        labelled custom.
+      additionalProperties: false
+      properties:
+        source:
+          type: string
+          enum: [public, custom]
+          default: public
+        level:
+          type: string
+          enum: [low, mid, high]
+          description: "`public` only. Default mid. Low 1.0, mid 1.15, high 1.3 in evidence version public-2026-11-12"
+        value:
+          type: number
+          minimum: 1
+          maximum: 5
+          description: "`custom` only: the multiplier itself, e.g. 3 for 12 developers against 4"
+        share:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1
+          description: "`custom` only, with `speedup`: the share of a developer's time AI affects"
+        speedup:
+          type: number
+          minimum: 1
+          maximum: 100
+          description: "`custom` only, with `share`: how many times faster that share gets"
+    MultiplierInputs:
+      type: object
+      description: The multiplier as asked for, default filled in. Only the fields that apply appear
+      required: [source]
+      properties:
+        source:
+          type: string
+          enum: [public, custom]
+        level:
+          type: string
+          enum: [low, mid, high]
+        value:
+          type: number
+        share:
+          type: number
+        speedup:
+          type: number
+    ValueInputs:
+      description: The request with every default filled in
+      allOf:
+        - $ref: "#/components/schemas/EstimateInputs"
+        - type: object
+          required: [developer_cost_usd_per_month, mode, multiplier, usage_intensity, ramp_up_weeks]
+          properties:
+            developer_cost_usd_per_month:
+              type: number
+              description: Your own figure, in USD per developer per month
+            mode:
+              type: string
+              enum: [same_output, same_team, same_budget]
+            multiplier:
+              $ref: "#/components/schemas/MultiplierInputs"
+            usage_intensity:
+              type: [number, "null"]
+              description: Null means tied to the multiplier (k = m)
+            ramp_up_weeks:
+              type: integer
+    DeveloperAiCost:
+      type: object
+      description: One developer's AI cost over the period at the profile's measured usage (k = 1)
+      required: [seats_usd, usage_usd, basis]
+      properties:
+        seats_usd:
+          type: number
+        usage_usd:
+          type: number
+        basis:
+          type: string
+        extra_usage:
+          type: string
+          const: not_estimated
+          description: Team only. Usage beyond plan limits isn't estimated
+    BreakEven:
+      type: object
+      description: |
+        The break-even multiplier m* = 1 + a ÷ c and its sentence. With usage tied to the
+        multiplier, a grows with m. The three numbers are null when no multiplier pays
+      required: [multiplier, percent_more, ai_cost_per_developer_usd, sentence]
+      properties:
+        multiplier:
+          type: [number, "null"]
+        percent_more:
+          type: [number, "null"]
+          description: How much more each developer must deliver, in percent, rounded up to a tenth
+        ai_cost_per_developer_usd:
+          type: [number, "null"]
+          description: The AI cost per developer over the period that m* assumes
+        sentence:
+          type: string
+          examples: ["AI pays for itself if each developer delivers at least 1.4% more."]
+    ScenarioCost:
+      type: object
+      description: Developers, cost and output with AI over the period, under one billing model
+      required: [developers, developers_unrounded, developer_cost_usd, seats_usd, usage_usd, ai_cost_usd, total_usd, saving_usd, output_developer_months, extra_output_developer_months]
+      properties:
+        developers:
+          type: integer
+        developers_unrounded:
+          type: number
+          description: Before rounding, e.g. N ÷ m in same-output mode
+        developer_cost_usd:
+          type: number
+        seats_usd:
+          type: number
+        usage_usd:
+          type: number
+        ai_cost_usd:
+          type: number
+          description: Seats plus usage
+        total_usd:
+          type: number
+          description: Developers plus AI
+        saving_usd:
+          type: number
+          description: The baseline's cost minus total_usd; negative when AI costs more
+        output_developer_months:
+          type: number
+          description: Delivered work, in developer-months of output without AI
+        extra_output_developer_months:
+          type: number
+          description: Output beyond the baseline's
+        extra_usage:
+          type: string
+          const: not_estimated
+          description: Team only. Usage beyond plan limits isn't estimated
+    Scenario:
+      type: object
+      required: [multiplier, usage_intensity, average_multiplier, by_billing_model]
+      properties:
+        multiplier:
+          type: object
+          required: [tier, level, value]
+          properties:
+            tier:
+              type: string
+              enum: [public, custom]
+            level:
+              anyOf:
+                - type: string
+                  enum: [low, mid, high]
+                - type: "null"
+              description: Null for a custom multiplier
+            value:
+              type: number
+            label:
+              type: string
+              description: Custom only
+            from_parts:
+              type: object
+              description: Custom only, when given as share and speedup
+              required: [share, speedup]
+              properties:
+                share:
+                  type: number
+                speedup:
+                  type: number
+        usage_intensity:
+          type: number
+          description: The k used
+        average_multiplier:
+          type: number
+          description: The multiplier averaged over the period, after any ramp-up
+        by_billing_model:
+          type: object
+          required: [api, team, enterprise]
+          properties:
+            api:
+              $ref: "#/components/schemas/ScenarioCost"
+            team:
+              $ref: "#/components/schemas/ScenarioCost"
+            enterprise:
+              $ref: "#/components/schemas/ScenarioCost"
+    EvidenceLevel:
+      type: object
+      required: [multiplier, anchors, citations]
+      properties:
+        multiplier:
+          type: number
+        anchors:
+          type: string
+        citations:
+          type: array
+          items:
+            type: object
+            required: [id, source, url]
+            properties:
+              id:
+                type: integer
+              source:
+                type: string
+              url:
+                type: string
+    Evidence:
+      type: object
+      description: The public evidence behind the low, mid and high multipliers, with its citations
+      required: [tier, version, researched_on, basis, above_high, levels]
+      properties:
+        tier:
+          type: string
+          const: public
+        version:
+          type: string
+          examples: [public-2026-11-12]
+        researched_on:
+          type: string
+          format: date
+        basis:
+          type: string
+        above_high:
+          type: string
+        levels:
+          type: object
+          required: [low, mid, high]
+          properties:
+            low:
+              $ref: "#/components/schemas/EvidenceLevel"
+            mid:
+              $ref: "#/components/schemas/EvidenceLevel"
+            high:
+              $ref: "#/components/schemas/EvidenceLevel"
+    ValueResponse:
+      type: object
+      required: [api_version, inputs, label, period, baseline, per_developer, break_even, scenarios, selected, headline, evidence_tier, evidence_version, price_book_version, seat_prices_verified_on, assumptions, generated_at]
+      properties:
+        api_version:
+          type: string
+          const: v1
+        inputs:
+          $ref: "#/components/schemas/ValueInputs"
+        label:
+          type: string
+          description: Every result is labelled "Not a forecast"
+        period:
+          type: object
+          required: [weeks, months, basis]
+          properties:
+            weeks:
+              type: integer
+            months:
+              type: number
+              description: weeks × 12 ÷ 52
+            basis:
+              type: string
+        baseline:
+          type: object
+          description: The team without AI over the period
+          required: [developers, developer_cost_usd, output_developer_months]
+          properties:
+            developers:
+              type: integer
+            developer_cost_usd:
+              type: number
+              description: team_size × developer cost × months
+            output_developer_months:
+              type: number
+        per_developer:
+          type: object
+          required: [developer_cost_usd, ai_cost_at_measured_usage]
+          properties:
+            developer_cost_usd:
+              type: number
+              description: Your developer cost over the period
+            ai_cost_at_measured_usage:
+              type: object
+              required: [api, team, enterprise]
+              properties:
+                api:
+                  $ref: "#/components/schemas/DeveloperAiCost"
+                team:
+                  $ref: "#/components/schemas/DeveloperAiCost"
+                enterprise:
+                  $ref: "#/components/schemas/DeveloperAiCost"
+        break_even:
+          type: object
+          required: [api, team, enterprise]
+          properties:
+            api:
+              $ref: "#/components/schemas/BreakEven"
+            team:
+              $ref: "#/components/schemas/BreakEven"
+            enterprise:
+              $ref: "#/components/schemas/BreakEven"
+        scenarios:
+          type: object
+          description: The public levels always; `custom` only when the request asked for a custom multiplier
+          required: [low, mid, high]
+          properties:
+            low:
+              $ref: "#/components/schemas/Scenario"
+            mid:
+              $ref: "#/components/schemas/Scenario"
+            high:
+              $ref: "#/components/schemas/Scenario"
+            custom:
+              $ref: "#/components/schemas/Scenario"
+        selected:
+          type: string
+          enum: [low, mid, high, custom]
+          description: The scenario the request asked for
+        headline:
+          type: object
+          description: The selected scenario under the requested billing model
+          required: [billing_model, mode, scenario, multiplier, break_even_multiplier, sentence, developers, total_usd, saving_usd, extra_output_developer_months]
+          properties:
+            billing_model:
+              $ref: "#/components/schemas/BillingModel"
+            mode:
+              type: string
+              enum: [same_output, same_team, same_budget]
+            scenario:
+              type: string
+              enum: [low, mid, high, custom]
+            multiplier:
+              type: number
+            break_even_multiplier:
+              type: [number, "null"]
+            sentence:
+              type: string
+            developers:
+              type: integer
+            total_usd:
+              type: number
+            saving_usd:
+              type: number
+            extra_output_developer_months:
+              type: number
+        evidence_tier:
+          type: string
+          enum: [public, custom]
+          description: Where the selected multiplier comes from
+        evidence_version:
+          type: string
+          examples: [public-2026-11-12]
+        price_book_version:
+          type: string
+          examples: [anthropic-2026-11-16]
+        seat_prices_verified_on:
+          type: string
+          format: date
+        assumptions:
+          type: object
+          required: [evidence, usage_profile, notes, cost_notes]
+          properties:
+            evidence:
+              $ref: "#/components/schemas/Evidence"
+            usage_profile:
+              $ref: "#/components/schemas/UsageProfile"
+            notes:
+              type: array
+              description: The fixed notes on the value calculation
+              items:
+                type: string
+            cost_notes:
+              type: array
+              description: The estimate's fixed notes on the AI cost
+              items:
+                type: string
+        generated_at:
+          type: string
+          format: date-time
+
+    # ---------- errors ----------
+    ErrorMessage:
+      type: object
+      properties:
+        error:
+          type: string
+    HTTPValidationError:
+      type: object
+      properties:
+        detail:
+          type: array
+          items:
+            type: object
+            required: [loc, msg, type]
+            properties:
+              loc:
+                type: array
+                items:
+                  anyOf:
+                    - type: string
+                    - type: integer
+              msg:
+                type: string
+              type:
+                type: string

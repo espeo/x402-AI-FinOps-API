@@ -1,0 +1,2221 @@
+{
+  "default": {
+    "inputs": {
+      "team_size": 5,
+      "duration_weeks": 12,
+      "billing_model": "team",
+      "team_plan": {
+        "seat_type": "premium",
+        "billing_cycle": "monthly"
+      },
+      "model_mix": {
+        "claude-sonnet-5-5": 0.6,
+        "claude-opus-5-5": 0.3,
+        "claude-haiku-5-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757
+      },
+      "usage_profile": "vendor_figure",
+      "developer_cost_usd_per_month": 8000,
+      "mode": "same_output",
+      "multiplier": {
+        "source": "public",
+        "level": "mid"
+      },
+      "usage_intensity": null,
+      "ramp_up_weeks": 0
+    },
+    "label": "Not a forecast. An illustration of the cost and output of AI-assisted development under an assumed productivity multiplier.",
+    "period": {
+      "weeks": 12,
+      "months": 2.77,
+      "basis": "Developer cost is pro rata over weeks × 12 ÷ 52 months; seats are billed for whole months"
+    },
+    "baseline": {
+      "developers": 5,
+      "developer_cost_usd": 110769.23,
+      "output_developer_months": 13.85
+    },
+    "per_developer": {
+      "developer_cost_usd": 22153.85,
+      "ai_cost_at_measured_usage": {
+        "api": {
+          "seats_usd": 0.0,
+          "usage_usd": 553.85,
+          "basis": "Every token at API list price, plus web search"
+        },
+        "team": {
+          "seats_usd": 375.0,
+          "usage_usd": 0.0,
+          "basis": "3 seat-months × $125 (premium, billed monthly); usage beyond plan limits not estimated",
+          "extra_usage": "not_estimated"
+        },
+        "enterprise": {
+          "seats_usd": 60.0,
+          "usage_usd": 553.85,
+          "basis": "3 seat-months × $20 (billed annually), plus usage at API list price"
+        }
+      }
+    },
+    "break_even": {
+      "api": {
+        "multiplier": 1.0256,
+        "percent_more": 2.6,
+        "ai_cost_per_developer_usd": 568.05,
+        "sentence": "AI pays for itself if each developer delivers at least 2.6% more."
+      },
+      "team": {
+        "multiplier": 1.0169,
+        "percent_more": 1.7,
+        "ai_cost_per_developer_usd": 375.0,
+        "sentence": "AI pays for itself if each developer delivers at least 1.7% more."
+      },
+      "enterprise": {
+        "multiplier": 1.0284,
+        "percent_more": 2.9,
+        "ai_cost_per_developer_usd": 629.59,
+        "sentence": "AI pays for itself if each developer delivers at least 2.9% more."
+      }
+    },
+    "scenarios": {
+      "low": {
+        "multiplier": {
+          "tier": "public",
+          "level": "low",
+          "value": 1.0
+        },
+        "usage_intensity": 1.0,
+        "average_multiplier": 1.0,
+        "by_billing_model": {
+          "api": {
+            "developers": 5,
+            "developers_unrounded": 5.0,
+            "developer_cost_usd": 110769.23,
+            "seats_usd": 0.0,
+            "usage_usd": 2769.23,
+            "ai_cost_usd": 2769.23,
+            "total_usd": 113538.46,
+            "saving_usd": -2769.23,
+            "output_developer_months": 13.85,
+            "extra_output_developer_months": 0.0
+          },
+          "team": {
+            "developers": 5,
+            "developers_unrounded": 5.0,
+            "developer_cost_usd": 110769.23,
+            "seats_usd": 1875.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 1875.0,
+            "total_usd": 112644.23,
+            "saving_usd": -1875.0,
+            "output_developer_months": 13.85,
+            "extra_output_developer_months": 0.0,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 5,
+            "developers_unrounded": 5.0,
+            "developer_cost_usd": 110769.23,
+            "seats_usd": 300.0,
+            "usage_usd": 2769.23,
+            "ai_cost_usd": 3069.23,
+            "total_usd": 113838.46,
+            "saving_usd": -3069.23,
+            "output_developer_months": 13.85,
+            "extra_output_developer_months": 0.0
+          }
+        }
+      },
+      "mid": {
+        "multiplier": {
+          "tier": "public",
+          "level": "mid",
+          "value": 1.15
+        },
+        "usage_intensity": 1.15,
+        "average_multiplier": 1.15,
+        "by_billing_model": {
+          "api": {
+            "developers": 5,
+            "developers_unrounded": 4.35,
+            "developer_cost_usd": 110769.23,
+            "seats_usd": 0.0,
+            "usage_usd": 3184.62,
+            "ai_cost_usd": 3184.62,
+            "total_usd": 113953.85,
+            "saving_usd": -3184.62,
+            "output_developer_months": 15.92,
+            "extra_output_developer_months": 2.08
+          },
+          "team": {
+            "developers": 5,
+            "developers_unrounded": 4.35,
+            "developer_cost_usd": 110769.23,
+            "seats_usd": 1875.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 1875.0,
+            "total_usd": 112644.23,
+            "saving_usd": -1875.0,
+            "output_developer_months": 15.92,
+            "extra_output_developer_months": 2.08,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 5,
+            "developers_unrounded": 4.35,
+            "developer_cost_usd": 110769.23,
+            "seats_usd": 300.0,
+            "usage_usd": 3184.62,
+            "ai_cost_usd": 3484.62,
+            "total_usd": 114253.85,
+            "saving_usd": -3484.62,
+            "output_developer_months": 15.92,
+            "extra_output_developer_months": 2.08
+          }
+        }
+      },
+      "high": {
+        "multiplier": {
+          "tier": "public",
+          "level": "high",
+          "value": 1.3
+        },
+        "usage_intensity": 1.3,
+        "average_multiplier": 1.3,
+        "by_billing_model": {
+          "api": {
+            "developers": 4,
+            "developers_unrounded": 3.85,
+            "developer_cost_usd": 88615.38,
+            "seats_usd": 0.0,
+            "usage_usd": 2880.0,
+            "ai_cost_usd": 2880.0,
+            "total_usd": 91495.39,
+            "saving_usd": 19273.84,
+            "output_developer_months": 14.4,
+            "extra_output_developer_months": 0.55
+          },
+          "team": {
+            "developers": 4,
+            "developers_unrounded": 3.85,
+            "developer_cost_usd": 88615.38,
+            "seats_usd": 1500.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 1500.0,
+            "total_usd": 90115.38,
+            "saving_usd": 20653.85,
+            "output_developer_months": 14.4,
+            "extra_output_developer_months": 0.55,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 4,
+            "developers_unrounded": 3.85,
+            "developer_cost_usd": 88615.38,
+            "seats_usd": 240.0,
+            "usage_usd": 2880.0,
+            "ai_cost_usd": 3120.0,
+            "total_usd": 91735.39,
+            "saving_usd": 19033.84,
+            "output_developer_months": 14.4,
+            "extra_output_developer_months": 0.55
+          }
+        }
+      }
+    },
+    "selected": "mid",
+    "headline": {
+      "billing_model": "team",
+      "mode": "same_output",
+      "scenario": "mid",
+      "multiplier": 1.15,
+      "break_even_multiplier": 1.0169,
+      "sentence": "AI pays for itself if each developer delivers at least 1.7% more.",
+      "developers": 5,
+      "total_usd": 112644.23,
+      "saving_usd": -1875.0,
+      "extra_output_developer_months": 2.08
+    },
+    "evidence_tier": "public",
+    "evidence_version": "public-2026-11-12",
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27",
+    "assumptions": {
+      "evidence": {
+        "tier": "public",
+        "version": "public-2026-11-12",
+        "researched_on": "2026-11-12",
+        "basis": "A judgment from published studies, not a published consensus. It assumes a team that uses an agentic coding tool on most working days. Output means delivered work per developer (issues, epics, releases), not task speed.",
+        "above_high": "Above 1.3, the published support is intermediate metrics (pull requests, commits, lines) or self-reports, so a higher multiplier is only offered as a custom value.",
+        "levels": {
+          "low": {
+            "multiplier": 1.0,
+            "anchors": "No measurable gain in delivered output: firm-level results for completion-only assistants, and company-level throughput data. METR measured experienced developers 19% slower on their own mature repositories in 2025.",
+            "citations": [
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              },
+              {
+                "id": 28,
+                "source": "Faros AI (vendor). The AI Productivity Paradox Report 2025. 23 Jul 2025",
+                "url": "https://www.faros.ai/blog/ai-productivity-paradox-report-2025"
+              },
+              {
+                "id": 16,
+                "source": "Denisov-Blanch (Stanford Software Engineering Productivity Research Group). Will AI Replace Software Engineers? Our 100k-Engineer Study Says… Not So Fast. Conference slides, Sep 2025",
+                "url": "https://aiconference.com/wp-content/uploads/2025/09/Yegor-Denisov-Blanch-Will-AI-Replace-Software-Engineers_-.pptx.pdf"
+              },
+              {
+                "id": 30,
+                "source": "Uplevel (vendor). Can Generative AI Improve Developer Productivity? 16 Sep 2024",
+                "url": "https://uplevelteam.com/blog/genai-developers"
+              },
+              {
+                "id": 20,
+                "source": "Google Cloud DORA. Announcing the 2024 DORA report (Accelerate State of DevOps 2024)",
+                "url": "https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report"
+              },
+              {
+                "id": 21,
+                "source": "Google Cloud DORA. Impact of Generative AI in Software Development",
+                "url": "https://dora.dev/ai/gen-ai-report/report/"
+              },
+              {
+                "id": 1,
+                "source": "Becker, Rush, Barnes, Rein (METR). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv 2507.09089, v2, 25 Jul 2025",
+                "url": "https://arxiv.org/abs/2507.09089"
+              }
+            ]
+          },
+          "mid": {
+            "multiplier": 1.15,
+            "anchors": "Chen & Stratton, 655 firms: 12 months after agent adoption, Jira issues resolved +13.7% and epics +18.0%, both marginally insignificant, while pull requests rose 35.7%. DX's hours saved convert to 1.11 to 1.18 if fully redeployed.",
+            "citations": [
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              },
+              {
+                "id": 36,
+                "source": "DX (vendor). The State of AI Impact in Engineering: Q2 2026. Updated 22 Jul 2026",
+                "url": "https://getdx.com/blog/the-state-of-ai-impact-in-engineering-q2-2026/"
+              },
+              {
+                "id": 16,
+                "source": "Denisov-Blanch (Stanford Software Engineering Productivity Research Group). Will AI Replace Software Engineers? Our 100k-Engineer Study Says… Not So Fast. Conference slides, Sep 2025",
+                "url": "https://aiconference.com/wp-content/uploads/2025/09/Yegor-Denisov-Blanch-Will-AI-Replace-Software-Engineers_-.pptx.pdf"
+              }
+            ]
+          },
+          "high": {
+            "multiplier": 1.3,
+            "anchors": "Open-source releases +30% with autonomous agents (NBER). Microsoft's rollout of Claude Code and Copilot CLI: pull requests per engineer +24.0%, confidence interval up to +33.7%. Cui et al.: pull requests +26.08%. Chen & Stratton's upper bound on issues: +30.7%.",
+            "citations": [
+              {
+                "id": 10,
+                "source": "Demirer, Musolff, Yang. Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools. NBER Working Paper 35275, May 2026, revised Sep 2026",
+                "url": "https://www.nber.org/papers/w35275"
+              },
+              {
+                "id": 8,
+                "source": "Murphy-Hill, Butler, Savelieva (Microsoft). Adoption and Impact of Command-Line AI Coding Agents: A Study of Microsoft's Early 2026 Rollout of Claude Code and GitHub Copilot CLI. arXiv 2607.01418, 1 Jul 2026",
+                "url": "https://arxiv.org/abs/2607.01418"
+              },
+              {
+                "id": 7,
+                "source": "Cui, Demirer, Jaffe, Musolff, Peng, Salz. The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers. Working paper, Feb 2025",
+                "url": "https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf"
+              },
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              }
+            ]
+          }
+        }
+      },
+      "usage_profile": {
+        "profile_id": "vendor-figure-sample-v1",
+        "kind": "vendor_figure",
+        "label": "Anthropic-published typical cost (vendor figure): tokens derived from about $13 per developer per active day, not measured usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 454853,
+          "output": 227426,
+          "cache_write_5m": 727765,
+          "cache_write_1h": 1091647,
+          "cache_read": 12887500
+        },
+        "web_search_per_active_day": 3.0324,
+        "active_days_per_week": 3.5503,
+        "cache_hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        },
+        "source": {
+          "publisher": "Anthropic",
+          "title": "Manage costs effectively (Claude Code docs)",
+          "url": "https://code.claude.com/docs/en/costs",
+          "quote": "around $13 per developer per active day and $150-250 per developer per month",
+          "page_date": null,
+          "retrieved_on": "2026-11-18",
+          "basis": "A vendor figure: the page gives the average across enterprise deployments. It doesn't state its method, sample size, models or whether the cost is at list price."
+        },
+        "conversion": {
+          "from_profile": "illustrative-sample-v1",
+          "price_book_version": "anthropic-2026-11-16",
+          "target_cost_per_active_day_usd": 13,
+          "from_cost_per_active_day_usd": 8.57,
+          "scale_factor": 1.5162,
+          "cost_per_active_day_usd": 13.0,
+          "target_cost_per_month_usd": [
+            150,
+            250
+          ],
+          "cost_per_month_usd": 200.0,
+          "method": [
+            "Price one active developer-day of the illustrative sample profile (illustrative-sample-v1) at list price on price book anthropic-2026-11-16, with its own model mix and cache behaviour: $8.57 ($8.5742 before rounding).",
+            "Scale every token class and web search by 13 ÷ 8.5742 = 1.5162, rounded to whole tokens, so the same day costs $13.00.",
+            "Active days per week: the midpoint of $150-250 a month is $200; $200 ÷ $13 a day ÷ 52/12 weeks a month = 3.5503. That makes $200.00 a month."
+          ],
+          "assumptions": [
+            "Anthropic publishes a cost, not tokens. The split across token classes, the cache behaviour and the model mix are the illustrative sample profile's: invented numbers, not anyone's usage. A cheaper mix would turn the same cost into more tokens.",
+            "The figure is taken to be at list price. The page doesn't say, and it doesn't state its method, sample size or models.",
+            "Active days per week are derived, not published. They assume the daily and monthly figures describe the same developers on the same price basis.",
+            "The $13 holds at this profile's own model mix and cache behaviour on anthropic-2026-11-16. A request that sets its own mix or cache keeps these tokens and prices them its way, so its cost per day differs, as it does on a later price book.",
+            "Not measured usage and not a forecast: tokens consistent with the published cost under these assumptions."
+          ]
+        }
+      },
+      "notes": [
+        "The multiplier is an assumption, not a measurement of your team.",
+        "The public range is a judgment from published studies, not a published consensus. The evidence on agentic tools comes from companies and developers that chose when to adopt, not from randomized trials.",
+        "Output means delivered work per developer (issues, epics, releases), not task speed. Pull requests and commits rise much more than delivered work.",
+        "The range assumes heavy, near-daily use. Lighter use gives less.",
+        "Code review is the usual bottleneck. Without more review capacity, extra code may not become extra delivered work.",
+        "Quality and stability costs (warnings, complexity, incidents) are common in the studies and aren't netted out.",
+        "No study shows that fewer developers with agents match a larger team without them. Same-output mode assumes the work can be split among fewer people; coordination, absence cover and knowledge concentration aren't modelled.",
+        "Fewer developers doing more each use more tokens. On Team, usage beyond plan limits is billed as extra usage, which isn't estimated.",
+        "All AI figures are list prices, excluding tax and negotiated discounts. Developer cost is the client's own figure."
+      ],
+      "cost_notes": [
+        "Usage is derived from a vendor's published average cost, not measured: Anthropic gives about $13 per developer per active day (Manage costs effectively (Claude Code docs), https://code.claude.com/docs/en/costs; the page has no date; retrieved 2026-11-18). The conversion to tokens and its assumptions are in usage_profile.conversion. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    }
+  },
+  "public_low_api": {
+    "inputs": {
+      "team_size": 3,
+      "duration_weeks": 8,
+      "billing_model": "api",
+      "team_plan": {
+        "seat_type": "premium",
+        "billing_cycle": "monthly"
+      },
+      "model_mix": {
+        "claude-sonnet-5-5": 0.6,
+        "claude-opus-5-5": 0.3,
+        "claude-haiku-5-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757
+      },
+      "usage_profile": "vendor_figure",
+      "developer_cost_usd_per_month": 6000,
+      "mode": "same_output",
+      "multiplier": {
+        "source": "public",
+        "level": "low"
+      },
+      "usage_intensity": null,
+      "ramp_up_weeks": 0
+    },
+    "label": "Not a forecast. An illustration of the cost and output of AI-assisted development under an assumed productivity multiplier.",
+    "period": {
+      "weeks": 8,
+      "months": 1.85,
+      "basis": "Developer cost is pro rata over weeks × 12 ÷ 52 months; seats are billed for whole months"
+    },
+    "baseline": {
+      "developers": 3,
+      "developer_cost_usd": 33230.77,
+      "output_developer_months": 5.54
+    },
+    "per_developer": {
+      "developer_cost_usd": 11076.92,
+      "ai_cost_at_measured_usage": {
+        "api": {
+          "seats_usd": 0.0,
+          "usage_usd": 369.23,
+          "basis": "Every token at API list price, plus web search"
+        },
+        "team": {
+          "seats_usd": 250.0,
+          "usage_usd": 0.0,
+          "basis": "2 seat-months × $125 (premium, billed monthly); usage beyond plan limits not estimated",
+          "extra_usage": "not_estimated"
+        },
+        "enterprise": {
+          "seats_usd": 40.0,
+          "usage_usd": 369.23,
+          "basis": "2 seat-months × $20 (billed annually), plus usage at API list price"
+        }
+      }
+    },
+    "break_even": {
+      "api": {
+        "multiplier": 1.0345,
+        "percent_more": 3.5,
+        "ai_cost_per_developer_usd": 381.96,
+        "sentence": "AI pays for itself if each developer delivers at least 3.5% more."
+      },
+      "team": {
+        "multiplier": 1.0226,
+        "percent_more": 2.3,
+        "ai_cost_per_developer_usd": 250.0,
+        "sentence": "AI pays for itself if each developer delivers at least 2.3% more."
+      },
+      "enterprise": {
+        "multiplier": 1.0382,
+        "percent_more": 3.9,
+        "ai_cost_per_developer_usd": 423.34,
+        "sentence": "AI pays for itself if each developer delivers at least 3.9% more."
+      }
+    },
+    "scenarios": {
+      "low": {
+        "multiplier": {
+          "tier": "public",
+          "level": "low",
+          "value": 1.0
+        },
+        "usage_intensity": 1.0,
+        "average_multiplier": 1.0,
+        "by_billing_model": {
+          "api": {
+            "developers": 3,
+            "developers_unrounded": 3.0,
+            "developer_cost_usd": 33230.77,
+            "seats_usd": 0.0,
+            "usage_usd": 1107.69,
+            "ai_cost_usd": 1107.69,
+            "total_usd": 34338.46,
+            "saving_usd": -1107.69,
+            "output_developer_months": 5.54,
+            "extra_output_developer_months": 0.0
+          },
+          "team": {
+            "developers": 3,
+            "developers_unrounded": 3.0,
+            "developer_cost_usd": 33230.77,
+            "seats_usd": 750.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 750.0,
+            "total_usd": 33980.77,
+            "saving_usd": -750.0,
+            "output_developer_months": 5.54,
+            "extra_output_developer_months": 0.0,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 3,
+            "developers_unrounded": 3.0,
+            "developer_cost_usd": 33230.77,
+            "seats_usd": 120.0,
+            "usage_usd": 1107.69,
+            "ai_cost_usd": 1227.69,
+            "total_usd": 34458.46,
+            "saving_usd": -1227.69,
+            "output_developer_months": 5.54,
+            "extra_output_developer_months": 0.0
+          }
+        }
+      },
+      "mid": {
+        "multiplier": {
+          "tier": "public",
+          "level": "mid",
+          "value": 1.15
+        },
+        "usage_intensity": 1.15,
+        "average_multiplier": 1.15,
+        "by_billing_model": {
+          "api": {
+            "developers": 3,
+            "developers_unrounded": 2.61,
+            "developer_cost_usd": 33230.77,
+            "seats_usd": 0.0,
+            "usage_usd": 1273.85,
+            "ai_cost_usd": 1273.85,
+            "total_usd": 34504.62,
+            "saving_usd": -1273.85,
+            "output_developer_months": 6.37,
+            "extra_output_developer_months": 0.83
+          },
+          "team": {
+            "developers": 3,
+            "developers_unrounded": 2.61,
+            "developer_cost_usd": 33230.77,
+            "seats_usd": 750.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 750.0,
+            "total_usd": 33980.77,
+            "saving_usd": -750.0,
+            "output_developer_months": 6.37,
+            "extra_output_developer_months": 0.83,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 3,
+            "developers_unrounded": 2.61,
+            "developer_cost_usd": 33230.77,
+            "seats_usd": 120.0,
+            "usage_usd": 1273.85,
+            "ai_cost_usd": 1393.85,
+            "total_usd": 34624.62,
+            "saving_usd": -1393.85,
+            "output_developer_months": 6.37,
+            "extra_output_developer_months": 0.83
+          }
+        }
+      },
+      "high": {
+        "multiplier": {
+          "tier": "public",
+          "level": "high",
+          "value": 1.3
+        },
+        "usage_intensity": 1.3,
+        "average_multiplier": 1.3,
+        "by_billing_model": {
+          "api": {
+            "developers": 3,
+            "developers_unrounded": 2.31,
+            "developer_cost_usd": 33230.77,
+            "seats_usd": 0.0,
+            "usage_usd": 1440.0,
+            "ai_cost_usd": 1440.0,
+            "total_usd": 34670.77,
+            "saving_usd": -1440.0,
+            "output_developer_months": 7.2,
+            "extra_output_developer_months": 1.66
+          },
+          "team": {
+            "developers": 3,
+            "developers_unrounded": 2.31,
+            "developer_cost_usd": 33230.77,
+            "seats_usd": 750.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 750.0,
+            "total_usd": 33980.77,
+            "saving_usd": -750.0,
+            "output_developer_months": 7.2,
+            "extra_output_developer_months": 1.66,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 3,
+            "developers_unrounded": 2.31,
+            "developer_cost_usd": 33230.77,
+            "seats_usd": 120.0,
+            "usage_usd": 1440.0,
+            "ai_cost_usd": 1560.0,
+            "total_usd": 34790.77,
+            "saving_usd": -1560.0,
+            "output_developer_months": 7.2,
+            "extra_output_developer_months": 1.66
+          }
+        }
+      }
+    },
+    "selected": "low",
+    "headline": {
+      "billing_model": "api",
+      "mode": "same_output",
+      "scenario": "low",
+      "multiplier": 1.0,
+      "break_even_multiplier": 1.0345,
+      "sentence": "AI pays for itself if each developer delivers at least 3.5% more.",
+      "developers": 3,
+      "total_usd": 34338.46,
+      "saving_usd": -1107.69,
+      "extra_output_developer_months": 0.0
+    },
+    "evidence_tier": "public",
+    "evidence_version": "public-2026-11-12",
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27",
+    "assumptions": {
+      "evidence": {
+        "tier": "public",
+        "version": "public-2026-11-12",
+        "researched_on": "2026-11-12",
+        "basis": "A judgment from published studies, not a published consensus. It assumes a team that uses an agentic coding tool on most working days. Output means delivered work per developer (issues, epics, releases), not task speed.",
+        "above_high": "Above 1.3, the published support is intermediate metrics (pull requests, commits, lines) or self-reports, so a higher multiplier is only offered as a custom value.",
+        "levels": {
+          "low": {
+            "multiplier": 1.0,
+            "anchors": "No measurable gain in delivered output: firm-level results for completion-only assistants, and company-level throughput data. METR measured experienced developers 19% slower on their own mature repositories in 2025.",
+            "citations": [
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              },
+              {
+                "id": 28,
+                "source": "Faros AI (vendor). The AI Productivity Paradox Report 2025. 23 Jul 2025",
+                "url": "https://www.faros.ai/blog/ai-productivity-paradox-report-2025"
+              },
+              {
+                "id": 16,
+                "source": "Denisov-Blanch (Stanford Software Engineering Productivity Research Group). Will AI Replace Software Engineers? Our 100k-Engineer Study Says… Not So Fast. Conference slides, Sep 2025",
+                "url": "https://aiconference.com/wp-content/uploads/2025/09/Yegor-Denisov-Blanch-Will-AI-Replace-Software-Engineers_-.pptx.pdf"
+              },
+              {
+                "id": 30,
+                "source": "Uplevel (vendor). Can Generative AI Improve Developer Productivity? 16 Sep 2024",
+                "url": "https://uplevelteam.com/blog/genai-developers"
+              },
+              {
+                "id": 20,
+                "source": "Google Cloud DORA. Announcing the 2024 DORA report (Accelerate State of DevOps 2024)",
+                "url": "https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report"
+              },
+              {
+                "id": 21,
+                "source": "Google Cloud DORA. Impact of Generative AI in Software Development",
+                "url": "https://dora.dev/ai/gen-ai-report/report/"
+              },
+              {
+                "id": 1,
+                "source": "Becker, Rush, Barnes, Rein (METR). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv 2507.09089, v2, 25 Jul 2025",
+                "url": "https://arxiv.org/abs/2507.09089"
+              }
+            ]
+          },
+          "mid": {
+            "multiplier": 1.15,
+            "anchors": "Chen & Stratton, 655 firms: 12 months after agent adoption, Jira issues resolved +13.7% and epics +18.0%, both marginally insignificant, while pull requests rose 35.7%. DX's hours saved convert to 1.11 to 1.18 if fully redeployed.",
+            "citations": [
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              },
+              {
+                "id": 36,
+                "source": "DX (vendor). The State of AI Impact in Engineering: Q2 2026. Updated 22 Jul 2026",
+                "url": "https://getdx.com/blog/the-state-of-ai-impact-in-engineering-q2-2026/"
+              },
+              {
+                "id": 16,
+                "source": "Denisov-Blanch (Stanford Software Engineering Productivity Research Group). Will AI Replace Software Engineers? Our 100k-Engineer Study Says… Not So Fast. Conference slides, Sep 2025",
+                "url": "https://aiconference.com/wp-content/uploads/2025/09/Yegor-Denisov-Blanch-Will-AI-Replace-Software-Engineers_-.pptx.pdf"
+              }
+            ]
+          },
+          "high": {
+            "multiplier": 1.3,
+            "anchors": "Open-source releases +30% with autonomous agents (NBER). Microsoft's rollout of Claude Code and Copilot CLI: pull requests per engineer +24.0%, confidence interval up to +33.7%. Cui et al.: pull requests +26.08%. Chen & Stratton's upper bound on issues: +30.7%.",
+            "citations": [
+              {
+                "id": 10,
+                "source": "Demirer, Musolff, Yang. Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools. NBER Working Paper 35275, May 2026, revised Sep 2026",
+                "url": "https://www.nber.org/papers/w35275"
+              },
+              {
+                "id": 8,
+                "source": "Murphy-Hill, Butler, Savelieva (Microsoft). Adoption and Impact of Command-Line AI Coding Agents: A Study of Microsoft's Early 2026 Rollout of Claude Code and GitHub Copilot CLI. arXiv 2607.01418, 1 Jul 2026",
+                "url": "https://arxiv.org/abs/2607.01418"
+              },
+              {
+                "id": 7,
+                "source": "Cui, Demirer, Jaffe, Musolff, Peng, Salz. The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers. Working paper, Feb 2025",
+                "url": "https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf"
+              },
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              }
+            ]
+          }
+        }
+      },
+      "usage_profile": {
+        "profile_id": "vendor-figure-sample-v1",
+        "kind": "vendor_figure",
+        "label": "Anthropic-published typical cost (vendor figure): tokens derived from about $13 per developer per active day, not measured usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 454853,
+          "output": 227426,
+          "cache_write_5m": 727765,
+          "cache_write_1h": 1091647,
+          "cache_read": 12887500
+        },
+        "web_search_per_active_day": 3.0324,
+        "active_days_per_week": 3.5503,
+        "cache_hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        },
+        "source": {
+          "publisher": "Anthropic",
+          "title": "Manage costs effectively (Claude Code docs)",
+          "url": "https://code.claude.com/docs/en/costs",
+          "quote": "around $13 per developer per active day and $150-250 per developer per month",
+          "page_date": null,
+          "retrieved_on": "2026-11-18",
+          "basis": "A vendor figure: the page gives the average across enterprise deployments. It doesn't state its method, sample size, models or whether the cost is at list price."
+        },
+        "conversion": {
+          "from_profile": "illustrative-sample-v1",
+          "price_book_version": "anthropic-2026-11-16",
+          "target_cost_per_active_day_usd": 13,
+          "from_cost_per_active_day_usd": 8.57,
+          "scale_factor": 1.5162,
+          "cost_per_active_day_usd": 13.0,
+          "target_cost_per_month_usd": [
+            150,
+            250
+          ],
+          "cost_per_month_usd": 200.0,
+          "method": [
+            "Price one active developer-day of the illustrative sample profile (illustrative-sample-v1) at list price on price book anthropic-2026-11-16, with its own model mix and cache behaviour: $8.57 ($8.5742 before rounding).",
+            "Scale every token class and web search by 13 ÷ 8.5742 = 1.5162, rounded to whole tokens, so the same day costs $13.00.",
+            "Active days per week: the midpoint of $150-250 a month is $200; $200 ÷ $13 a day ÷ 52/12 weeks a month = 3.5503. That makes $200.00 a month."
+          ],
+          "assumptions": [
+            "Anthropic publishes a cost, not tokens. The split across token classes, the cache behaviour and the model mix are the illustrative sample profile's: invented numbers, not anyone's usage. A cheaper mix would turn the same cost into more tokens.",
+            "The figure is taken to be at list price. The page doesn't say, and it doesn't state its method, sample size or models.",
+            "Active days per week are derived, not published. They assume the daily and monthly figures describe the same developers on the same price basis.",
+            "The $13 holds at this profile's own model mix and cache behaviour on anthropic-2026-11-16. A request that sets its own mix or cache keeps these tokens and prices them its way, so its cost per day differs, as it does on a later price book.",
+            "Not measured usage and not a forecast: tokens consistent with the published cost under these assumptions."
+          ]
+        }
+      },
+      "notes": [
+        "The multiplier is an assumption, not a measurement of your team.",
+        "The public range is a judgment from published studies, not a published consensus. The evidence on agentic tools comes from companies and developers that chose when to adopt, not from randomized trials.",
+        "Output means delivered work per developer (issues, epics, releases), not task speed. Pull requests and commits rise much more than delivered work.",
+        "The range assumes heavy, near-daily use. Lighter use gives less.",
+        "Code review is the usual bottleneck. Without more review capacity, extra code may not become extra delivered work.",
+        "Quality and stability costs (warnings, complexity, incidents) are common in the studies and aren't netted out.",
+        "No study shows that fewer developers with agents match a larger team without them. Same-output mode assumes the work can be split among fewer people; coordination, absence cover and knowledge concentration aren't modelled.",
+        "Fewer developers doing more each use more tokens. On Team, usage beyond plan limits is billed as extra usage, which isn't estimated.",
+        "All AI figures are list prices, excluding tax and negotiated discounts. Developer cost is the client's own figure."
+      ],
+      "cost_notes": [
+        "Usage is derived from a vendor's published average cost, not measured: Anthropic gives about $13 per developer per active day (Manage costs effectively (Claude Code docs), https://code.claude.com/docs/en/costs; the page has no date; retrieved 2026-11-18). The conversion to tokens and its assumptions are in usage_profile.conversion. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    }
+  },
+  "custom_value": {
+    "inputs": {
+      "team_size": 12,
+      "duration_weeks": 26,
+      "billing_model": "team",
+      "team_plan": {
+        "seat_type": "premium",
+        "billing_cycle": "monthly"
+      },
+      "model_mix": {
+        "claude-sonnet-5-5": 0.6,
+        "claude-opus-5-5": 0.3,
+        "claude-haiku-5-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757
+      },
+      "usage_profile": "vendor_figure",
+      "developer_cost_usd_per_month": 10000,
+      "mode": "same_output",
+      "multiplier": {
+        "source": "custom",
+        "value": 2
+      },
+      "usage_intensity": null,
+      "ramp_up_weeks": 0
+    },
+    "label": "Not a forecast. An illustration of the cost and output of AI-assisted development under an assumed productivity multiplier.",
+    "period": {
+      "weeks": 26,
+      "months": 6.0,
+      "basis": "Developer cost is pro rata over weeks × 12 ÷ 52 months; seats are billed for whole months"
+    },
+    "baseline": {
+      "developers": 12,
+      "developer_cost_usd": 720000.0,
+      "output_developer_months": 72.0
+    },
+    "per_developer": {
+      "developer_cost_usd": 60000.0,
+      "ai_cost_at_measured_usage": {
+        "api": {
+          "seats_usd": 0.0,
+          "usage_usd": 1200.0,
+          "basis": "Every token at API list price, plus web search"
+        },
+        "team": {
+          "seats_usd": 750.0,
+          "usage_usd": 0.0,
+          "basis": "6 seat-months × $125 (premium, billed monthly); usage beyond plan limits not estimated",
+          "extra_usage": "not_estimated"
+        },
+        "enterprise": {
+          "seats_usd": 120.0,
+          "usage_usd": 1200.0,
+          "basis": "6 seat-months × $20 (billed annually), plus usage at API list price"
+        }
+      }
+    },
+    "break_even": {
+      "api": {
+        "multiplier": 1.0204,
+        "percent_more": 2.1,
+        "ai_cost_per_developer_usd": 1224.49,
+        "sentence": "AI pays for itself if each developer delivers at least 2.1% more."
+      },
+      "team": {
+        "multiplier": 1.0125,
+        "percent_more": 1.3,
+        "ai_cost_per_developer_usd": 750.0,
+        "sentence": "AI pays for itself if each developer delivers at least 1.3% more."
+      },
+      "enterprise": {
+        "multiplier": 1.0224,
+        "percent_more": 2.3,
+        "ai_cost_per_developer_usd": 1346.94,
+        "sentence": "AI pays for itself if each developer delivers at least 2.3% more."
+      }
+    },
+    "scenarios": {
+      "low": {
+        "multiplier": {
+          "tier": "public",
+          "level": "low",
+          "value": 1.0
+        },
+        "usage_intensity": 1.0,
+        "average_multiplier": 1.0,
+        "by_billing_model": {
+          "api": {
+            "developers": 12,
+            "developers_unrounded": 12.0,
+            "developer_cost_usd": 720000.0,
+            "seats_usd": 0.0,
+            "usage_usd": 14400.01,
+            "ai_cost_usd": 14400.01,
+            "total_usd": 734400.01,
+            "saving_usd": -14400.01,
+            "output_developer_months": 72.0,
+            "extra_output_developer_months": 0.0
+          },
+          "team": {
+            "developers": 12,
+            "developers_unrounded": 12.0,
+            "developer_cost_usd": 720000.0,
+            "seats_usd": 9000.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 9000.0,
+            "total_usd": 729000.0,
+            "saving_usd": -9000.0,
+            "output_developer_months": 72.0,
+            "extra_output_developer_months": 0.0,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 12,
+            "developers_unrounded": 12.0,
+            "developer_cost_usd": 720000.0,
+            "seats_usd": 1440.0,
+            "usage_usd": 14400.01,
+            "ai_cost_usd": 15840.01,
+            "total_usd": 735840.01,
+            "saving_usd": -15840.01,
+            "output_developer_months": 72.0,
+            "extra_output_developer_months": 0.0
+          }
+        }
+      },
+      "mid": {
+        "multiplier": {
+          "tier": "public",
+          "level": "mid",
+          "value": 1.15
+        },
+        "usage_intensity": 1.15,
+        "average_multiplier": 1.15,
+        "by_billing_model": {
+          "api": {
+            "developers": 11,
+            "developers_unrounded": 10.43,
+            "developer_cost_usd": 660000.0,
+            "seats_usd": 0.0,
+            "usage_usd": 15180.01,
+            "ai_cost_usd": 15180.01,
+            "total_usd": 675180.01,
+            "saving_usd": 44819.99,
+            "output_developer_months": 75.9,
+            "extra_output_developer_months": 3.9
+          },
+          "team": {
+            "developers": 11,
+            "developers_unrounded": 10.43,
+            "developer_cost_usd": 660000.0,
+            "seats_usd": 8250.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 8250.0,
+            "total_usd": 668250.0,
+            "saving_usd": 51750.0,
+            "output_developer_months": 75.9,
+            "extra_output_developer_months": 3.9,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 11,
+            "developers_unrounded": 10.43,
+            "developer_cost_usd": 660000.0,
+            "seats_usd": 1320.0,
+            "usage_usd": 15180.01,
+            "ai_cost_usd": 16500.01,
+            "total_usd": 676500.01,
+            "saving_usd": 43499.99,
+            "output_developer_months": 75.9,
+            "extra_output_developer_months": 3.9
+          }
+        }
+      },
+      "high": {
+        "multiplier": {
+          "tier": "public",
+          "level": "high",
+          "value": 1.3
+        },
+        "usage_intensity": 1.3,
+        "average_multiplier": 1.3,
+        "by_billing_model": {
+          "api": {
+            "developers": 10,
+            "developers_unrounded": 9.23,
+            "developer_cost_usd": 600000.0,
+            "seats_usd": 0.0,
+            "usage_usd": 15600.01,
+            "ai_cost_usd": 15600.01,
+            "total_usd": 615600.01,
+            "saving_usd": 104399.99,
+            "output_developer_months": 78.0,
+            "extra_output_developer_months": 6.0
+          },
+          "team": {
+            "developers": 10,
+            "developers_unrounded": 9.23,
+            "developer_cost_usd": 600000.0,
+            "seats_usd": 7500.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 7500.0,
+            "total_usd": 607500.0,
+            "saving_usd": 112500.0,
+            "output_developer_months": 78.0,
+            "extra_output_developer_months": 6.0,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 10,
+            "developers_unrounded": 9.23,
+            "developer_cost_usd": 600000.0,
+            "seats_usd": 1200.0,
+            "usage_usd": 15600.01,
+            "ai_cost_usd": 16800.01,
+            "total_usd": 616800.01,
+            "saving_usd": 103199.99,
+            "output_developer_months": 78.0,
+            "extra_output_developer_months": 6.0
+          }
+        }
+      },
+      "custom": {
+        "multiplier": {
+          "tier": "custom",
+          "level": null,
+          "label": "Custom: the caller's own figure, not from the public evidence",
+          "value": 2.0
+        },
+        "usage_intensity": 2.0,
+        "average_multiplier": 2.0,
+        "by_billing_model": {
+          "api": {
+            "developers": 6,
+            "developers_unrounded": 6.0,
+            "developer_cost_usd": 360000.0,
+            "seats_usd": 0.0,
+            "usage_usd": 14400.01,
+            "ai_cost_usd": 14400.01,
+            "total_usd": 374400.01,
+            "saving_usd": 345599.99,
+            "output_developer_months": 72.0,
+            "extra_output_developer_months": 0.0
+          },
+          "team": {
+            "developers": 6,
+            "developers_unrounded": 6.0,
+            "developer_cost_usd": 360000.0,
+            "seats_usd": 4500.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 4500.0,
+            "total_usd": 364500.0,
+            "saving_usd": 355500.0,
+            "output_developer_months": 72.0,
+            "extra_output_developer_months": 0.0,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 6,
+            "developers_unrounded": 6.0,
+            "developer_cost_usd": 360000.0,
+            "seats_usd": 720.0,
+            "usage_usd": 14400.01,
+            "ai_cost_usd": 15120.01,
+            "total_usd": 375120.01,
+            "saving_usd": 344879.99,
+            "output_developer_months": 72.0,
+            "extra_output_developer_months": 0.0
+          }
+        }
+      }
+    },
+    "selected": "custom",
+    "headline": {
+      "billing_model": "team",
+      "mode": "same_output",
+      "scenario": "custom",
+      "multiplier": 2.0,
+      "break_even_multiplier": 1.0125,
+      "sentence": "AI pays for itself if each developer delivers at least 1.3% more.",
+      "developers": 6,
+      "total_usd": 364500.0,
+      "saving_usd": 355500.0,
+      "extra_output_developer_months": 0.0
+    },
+    "evidence_tier": "custom",
+    "evidence_version": "public-2026-11-12",
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27",
+    "assumptions": {
+      "evidence": {
+        "tier": "public",
+        "version": "public-2026-11-12",
+        "researched_on": "2026-11-12",
+        "basis": "A judgment from published studies, not a published consensus. It assumes a team that uses an agentic coding tool on most working days. Output means delivered work per developer (issues, epics, releases), not task speed.",
+        "above_high": "Above 1.3, the published support is intermediate metrics (pull requests, commits, lines) or self-reports, so a higher multiplier is only offered as a custom value.",
+        "levels": {
+          "low": {
+            "multiplier": 1.0,
+            "anchors": "No measurable gain in delivered output: firm-level results for completion-only assistants, and company-level throughput data. METR measured experienced developers 19% slower on their own mature repositories in 2025.",
+            "citations": [
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              },
+              {
+                "id": 28,
+                "source": "Faros AI (vendor). The AI Productivity Paradox Report 2025. 23 Jul 2025",
+                "url": "https://www.faros.ai/blog/ai-productivity-paradox-report-2025"
+              },
+              {
+                "id": 16,
+                "source": "Denisov-Blanch (Stanford Software Engineering Productivity Research Group). Will AI Replace Software Engineers? Our 100k-Engineer Study Says… Not So Fast. Conference slides, Sep 2025",
+                "url": "https://aiconference.com/wp-content/uploads/2025/09/Yegor-Denisov-Blanch-Will-AI-Replace-Software-Engineers_-.pptx.pdf"
+              },
+              {
+                "id": 30,
+                "source": "Uplevel (vendor). Can Generative AI Improve Developer Productivity? 16 Sep 2024",
+                "url": "https://uplevelteam.com/blog/genai-developers"
+              },
+              {
+                "id": 20,
+                "source": "Google Cloud DORA. Announcing the 2024 DORA report (Accelerate State of DevOps 2024)",
+                "url": "https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report"
+              },
+              {
+                "id": 21,
+                "source": "Google Cloud DORA. Impact of Generative AI in Software Development",
+                "url": "https://dora.dev/ai/gen-ai-report/report/"
+              },
+              {
+                "id": 1,
+                "source": "Becker, Rush, Barnes, Rein (METR). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv 2507.09089, v2, 25 Jul 2025",
+                "url": "https://arxiv.org/abs/2507.09089"
+              }
+            ]
+          },
+          "mid": {
+            "multiplier": 1.15,
+            "anchors": "Chen & Stratton, 655 firms: 12 months after agent adoption, Jira issues resolved +13.7% and epics +18.0%, both marginally insignificant, while pull requests rose 35.7%. DX's hours saved convert to 1.11 to 1.18 if fully redeployed.",
+            "citations": [
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              },
+              {
+                "id": 36,
+                "source": "DX (vendor). The State of AI Impact in Engineering: Q2 2026. Updated 22 Jul 2026",
+                "url": "https://getdx.com/blog/the-state-of-ai-impact-in-engineering-q2-2026/"
+              },
+              {
+                "id": 16,
+                "source": "Denisov-Blanch (Stanford Software Engineering Productivity Research Group). Will AI Replace Software Engineers? Our 100k-Engineer Study Says… Not So Fast. Conference slides, Sep 2025",
+                "url": "https://aiconference.com/wp-content/uploads/2025/09/Yegor-Denisov-Blanch-Will-AI-Replace-Software-Engineers_-.pptx.pdf"
+              }
+            ]
+          },
+          "high": {
+            "multiplier": 1.3,
+            "anchors": "Open-source releases +30% with autonomous agents (NBER). Microsoft's rollout of Claude Code and Copilot CLI: pull requests per engineer +24.0%, confidence interval up to +33.7%. Cui et al.: pull requests +26.08%. Chen & Stratton's upper bound on issues: +30.7%.",
+            "citations": [
+              {
+                "id": 10,
+                "source": "Demirer, Musolff, Yang. Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools. NBER Working Paper 35275, May 2026, revised Sep 2026",
+                "url": "https://www.nber.org/papers/w35275"
+              },
+              {
+                "id": 8,
+                "source": "Murphy-Hill, Butler, Savelieva (Microsoft). Adoption and Impact of Command-Line AI Coding Agents: A Study of Microsoft's Early 2026 Rollout of Claude Code and GitHub Copilot CLI. arXiv 2607.01418, 1 Jul 2026",
+                "url": "https://arxiv.org/abs/2607.01418"
+              },
+              {
+                "id": 7,
+                "source": "Cui, Demirer, Jaffe, Musolff, Peng, Salz. The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers. Working paper, Feb 2025",
+                "url": "https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf"
+              },
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              }
+            ]
+          }
+        }
+      },
+      "usage_profile": {
+        "profile_id": "vendor-figure-sample-v1",
+        "kind": "vendor_figure",
+        "label": "Anthropic-published typical cost (vendor figure): tokens derived from about $13 per developer per active day, not measured usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 454853,
+          "output": 227426,
+          "cache_write_5m": 727765,
+          "cache_write_1h": 1091647,
+          "cache_read": 12887500
+        },
+        "web_search_per_active_day": 3.0324,
+        "active_days_per_week": 3.5503,
+        "cache_hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        },
+        "source": {
+          "publisher": "Anthropic",
+          "title": "Manage costs effectively (Claude Code docs)",
+          "url": "https://code.claude.com/docs/en/costs",
+          "quote": "around $13 per developer per active day and $150-250 per developer per month",
+          "page_date": null,
+          "retrieved_on": "2026-11-18",
+          "basis": "A vendor figure: the page gives the average across enterprise deployments. It doesn't state its method, sample size, models or whether the cost is at list price."
+        },
+        "conversion": {
+          "from_profile": "illustrative-sample-v1",
+          "price_book_version": "anthropic-2026-11-16",
+          "target_cost_per_active_day_usd": 13,
+          "from_cost_per_active_day_usd": 8.57,
+          "scale_factor": 1.5162,
+          "cost_per_active_day_usd": 13.0,
+          "target_cost_per_month_usd": [
+            150,
+            250
+          ],
+          "cost_per_month_usd": 200.0,
+          "method": [
+            "Price one active developer-day of the illustrative sample profile (illustrative-sample-v1) at list price on price book anthropic-2026-11-16, with its own model mix and cache behaviour: $8.57 ($8.5742 before rounding).",
+            "Scale every token class and web search by 13 ÷ 8.5742 = 1.5162, rounded to whole tokens, so the same day costs $13.00.",
+            "Active days per week: the midpoint of $150-250 a month is $200; $200 ÷ $13 a day ÷ 52/12 weeks a month = 3.5503. That makes $200.00 a month."
+          ],
+          "assumptions": [
+            "Anthropic publishes a cost, not tokens. The split across token classes, the cache behaviour and the model mix are the illustrative sample profile's: invented numbers, not anyone's usage. A cheaper mix would turn the same cost into more tokens.",
+            "The figure is taken to be at list price. The page doesn't say, and it doesn't state its method, sample size or models.",
+            "Active days per week are derived, not published. They assume the daily and monthly figures describe the same developers on the same price basis.",
+            "The $13 holds at this profile's own model mix and cache behaviour on anthropic-2026-11-16. A request that sets its own mix or cache keeps these tokens and prices them its way, so its cost per day differs, as it does on a later price book.",
+            "Not measured usage and not a forecast: tokens consistent with the published cost under these assumptions."
+          ]
+        }
+      },
+      "notes": [
+        "The multiplier is an assumption, not a measurement of your team.",
+        "The public range is a judgment from published studies, not a published consensus. The evidence on agentic tools comes from companies and developers that chose when to adopt, not from randomized trials.",
+        "Output means delivered work per developer (issues, epics, releases), not task speed. Pull requests and commits rise much more than delivered work.",
+        "The range assumes heavy, near-daily use. Lighter use gives less.",
+        "Code review is the usual bottleneck. Without more review capacity, extra code may not become extra delivered work.",
+        "Quality and stability costs (warnings, complexity, incidents) are common in the studies and aren't netted out.",
+        "No study shows that fewer developers with agents match a larger team without them. Same-output mode assumes the work can be split among fewer people; coordination, absence cover and knowledge concentration aren't modelled.",
+        "Fewer developers doing more each use more tokens. On Team, usage beyond plan limits is billed as extra usage, which isn't estimated.",
+        "All AI figures are list prices, excluding tax and negotiated discounts. Developer cost is the client's own figure."
+      ],
+      "cost_notes": [
+        "Usage is derived from a vendor's published average cost, not measured: Anthropic gives about $13 per developer per active day (Manage costs effectively (Claude Code docs), https://code.claude.com/docs/en/costs; the page has no date; retrieved 2026-11-18). The conversion to tokens and its assumptions are in usage_profile.conversion. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    }
+  },
+  "share_speedup": {
+    "inputs": {
+      "team_size": 10,
+      "duration_weeks": 13,
+      "billing_model": "enterprise",
+      "team_plan": {
+        "seat_type": "premium",
+        "billing_cycle": "monthly"
+      },
+      "model_mix": {
+        "claude-sonnet-5-5": 0.6,
+        "claude-opus-5-5": 0.3,
+        "claude-haiku-5-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757
+      },
+      "usage_profile": "vendor_figure",
+      "developer_cost_usd_per_month": 7000,
+      "mode": "same_team",
+      "multiplier": {
+        "source": "custom",
+        "share": 0.4,
+        "speedup": 3
+      },
+      "usage_intensity": 2,
+      "ramp_up_weeks": 6
+    },
+    "label": "Not a forecast. An illustration of the cost and output of AI-assisted development under an assumed productivity multiplier.",
+    "period": {
+      "weeks": 13,
+      "months": 3.0,
+      "basis": "Developer cost is pro rata over weeks × 12 ÷ 52 months; seats are billed for whole months"
+    },
+    "baseline": {
+      "developers": 10,
+      "developer_cost_usd": 210000.0,
+      "output_developer_months": 30.0
+    },
+    "per_developer": {
+      "developer_cost_usd": 21000.0,
+      "ai_cost_at_measured_usage": {
+        "api": {
+          "seats_usd": 0.0,
+          "usage_usd": 600.0,
+          "basis": "Every token at API list price, plus web search"
+        },
+        "team": {
+          "seats_usd": 375.0,
+          "usage_usd": 0.0,
+          "basis": "3 seat-months × $125 (premium, billed monthly); usage beyond plan limits not estimated",
+          "extra_usage": "not_estimated"
+        },
+        "enterprise": {
+          "seats_usd": 60.0,
+          "usage_usd": 600.0,
+          "basis": "3 seat-months × $20 (billed annually), plus usage at API list price"
+        }
+      }
+    },
+    "break_even": {
+      "api": {
+        "multiplier": 1.0571,
+        "percent_more": 5.8,
+        "ai_cost_per_developer_usd": 1200.0,
+        "sentence": "AI pays for itself if each developer delivers at least 5.8% more."
+      },
+      "team": {
+        "multiplier": 1.0179,
+        "percent_more": 1.8,
+        "ai_cost_per_developer_usd": 375.0,
+        "sentence": "AI pays for itself if each developer delivers at least 1.8% more."
+      },
+      "enterprise": {
+        "multiplier": 1.06,
+        "percent_more": 6.1,
+        "ai_cost_per_developer_usd": 1260.0,
+        "sentence": "AI pays for itself if each developer delivers at least 6.1% more."
+      }
+    },
+    "scenarios": {
+      "low": {
+        "multiplier": {
+          "tier": "public",
+          "level": "low",
+          "value": 1.0
+        },
+        "usage_intensity": 2.0,
+        "average_multiplier": 1.0,
+        "by_billing_model": {
+          "api": {
+            "developers": 10,
+            "developers_unrounded": 10.0,
+            "developer_cost_usd": 210000.0,
+            "seats_usd": 0.0,
+            "usage_usd": 12000.01,
+            "ai_cost_usd": 12000.01,
+            "total_usd": 222000.01,
+            "saving_usd": -12000.01,
+            "output_developer_months": 30.0,
+            "extra_output_developer_months": 0.0
+          },
+          "team": {
+            "developers": 10,
+            "developers_unrounded": 10.0,
+            "developer_cost_usd": 210000.0,
+            "seats_usd": 3750.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 3750.0,
+            "total_usd": 213750.0,
+            "saving_usd": -3750.0,
+            "output_developer_months": 30.0,
+            "extra_output_developer_months": 0.0,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 10,
+            "developers_unrounded": 10.0,
+            "developer_cost_usd": 210000.0,
+            "seats_usd": 600.0,
+            "usage_usd": 12000.01,
+            "ai_cost_usd": 12600.01,
+            "total_usd": 222600.01,
+            "saving_usd": -12600.01,
+            "output_developer_months": 30.0,
+            "extra_output_developer_months": 0.0
+          }
+        }
+      },
+      "mid": {
+        "multiplier": {
+          "tier": "public",
+          "level": "mid",
+          "value": 1.15
+        },
+        "usage_intensity": 2.0,
+        "average_multiplier": 1.1154,
+        "by_billing_model": {
+          "api": {
+            "developers": 10,
+            "developers_unrounded": 10.0,
+            "developer_cost_usd": 210000.0,
+            "seats_usd": 0.0,
+            "usage_usd": 12000.01,
+            "ai_cost_usd": 12000.01,
+            "total_usd": 222000.01,
+            "saving_usd": -12000.01,
+            "output_developer_months": 33.46,
+            "extra_output_developer_months": 3.46
+          },
+          "team": {
+            "developers": 10,
+            "developers_unrounded": 10.0,
+            "developer_cost_usd": 210000.0,
+            "seats_usd": 3750.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 3750.0,
+            "total_usd": 213750.0,
+            "saving_usd": -3750.0,
+            "output_developer_months": 33.46,
+            "extra_output_developer_months": 3.46,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 10,
+            "developers_unrounded": 10.0,
+            "developer_cost_usd": 210000.0,
+            "seats_usd": 600.0,
+            "usage_usd": 12000.01,
+            "ai_cost_usd": 12600.01,
+            "total_usd": 222600.01,
+            "saving_usd": -12600.01,
+            "output_developer_months": 33.46,
+            "extra_output_developer_months": 3.46
+          }
+        }
+      },
+      "high": {
+        "multiplier": {
+          "tier": "public",
+          "level": "high",
+          "value": 1.3
+        },
+        "usage_intensity": 2.0,
+        "average_multiplier": 1.2308,
+        "by_billing_model": {
+          "api": {
+            "developers": 10,
+            "developers_unrounded": 10.0,
+            "developer_cost_usd": 210000.0,
+            "seats_usd": 0.0,
+            "usage_usd": 12000.01,
+            "ai_cost_usd": 12000.01,
+            "total_usd": 222000.01,
+            "saving_usd": -12000.01,
+            "output_developer_months": 36.92,
+            "extra_output_developer_months": 6.92
+          },
+          "team": {
+            "developers": 10,
+            "developers_unrounded": 10.0,
+            "developer_cost_usd": 210000.0,
+            "seats_usd": 3750.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 3750.0,
+            "total_usd": 213750.0,
+            "saving_usd": -3750.0,
+            "output_developer_months": 36.92,
+            "extra_output_developer_months": 6.92,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 10,
+            "developers_unrounded": 10.0,
+            "developer_cost_usd": 210000.0,
+            "seats_usd": 600.0,
+            "usage_usd": 12000.01,
+            "ai_cost_usd": 12600.01,
+            "total_usd": 222600.01,
+            "saving_usd": -12600.01,
+            "output_developer_months": 36.92,
+            "extra_output_developer_months": 6.92
+          }
+        }
+      },
+      "custom": {
+        "multiplier": {
+          "tier": "custom",
+          "level": null,
+          "label": "Custom: the caller's own figure, not from the public evidence",
+          "from_parts": {
+            "share": 0.4,
+            "speedup": 3
+          },
+          "value": 1.3636
+        },
+        "usage_intensity": 2.0,
+        "average_multiplier": 1.2797,
+        "by_billing_model": {
+          "api": {
+            "developers": 10,
+            "developers_unrounded": 10.0,
+            "developer_cost_usd": 210000.0,
+            "seats_usd": 0.0,
+            "usage_usd": 12000.01,
+            "ai_cost_usd": 12000.01,
+            "total_usd": 222000.01,
+            "saving_usd": -12000.01,
+            "output_developer_months": 38.39,
+            "extra_output_developer_months": 8.39
+          },
+          "team": {
+            "developers": 10,
+            "developers_unrounded": 10.0,
+            "developer_cost_usd": 210000.0,
+            "seats_usd": 3750.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 3750.0,
+            "total_usd": 213750.0,
+            "saving_usd": -3750.0,
+            "output_developer_months": 38.39,
+            "extra_output_developer_months": 8.39,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 10,
+            "developers_unrounded": 10.0,
+            "developer_cost_usd": 210000.0,
+            "seats_usd": 600.0,
+            "usage_usd": 12000.01,
+            "ai_cost_usd": 12600.01,
+            "total_usd": 222600.01,
+            "saving_usd": -12600.01,
+            "output_developer_months": 38.39,
+            "extra_output_developer_months": 8.39
+          }
+        }
+      }
+    },
+    "selected": "custom",
+    "headline": {
+      "billing_model": "enterprise",
+      "mode": "same_team",
+      "scenario": "custom",
+      "multiplier": 1.3636,
+      "break_even_multiplier": 1.06,
+      "sentence": "AI pays for itself if each developer delivers at least 6.1% more.",
+      "developers": 10,
+      "total_usd": 222600.01,
+      "saving_usd": -12600.01,
+      "extra_output_developer_months": 8.39
+    },
+    "evidence_tier": "custom",
+    "evidence_version": "public-2026-11-12",
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27",
+    "assumptions": {
+      "evidence": {
+        "tier": "public",
+        "version": "public-2026-11-12",
+        "researched_on": "2026-11-12",
+        "basis": "A judgment from published studies, not a published consensus. It assumes a team that uses an agentic coding tool on most working days. Output means delivered work per developer (issues, epics, releases), not task speed.",
+        "above_high": "Above 1.3, the published support is intermediate metrics (pull requests, commits, lines) or self-reports, so a higher multiplier is only offered as a custom value.",
+        "levels": {
+          "low": {
+            "multiplier": 1.0,
+            "anchors": "No measurable gain in delivered output: firm-level results for completion-only assistants, and company-level throughput data. METR measured experienced developers 19% slower on their own mature repositories in 2025.",
+            "citations": [
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              },
+              {
+                "id": 28,
+                "source": "Faros AI (vendor). The AI Productivity Paradox Report 2025. 23 Jul 2025",
+                "url": "https://www.faros.ai/blog/ai-productivity-paradox-report-2025"
+              },
+              {
+                "id": 16,
+                "source": "Denisov-Blanch (Stanford Software Engineering Productivity Research Group). Will AI Replace Software Engineers? Our 100k-Engineer Study Says… Not So Fast. Conference slides, Sep 2025",
+                "url": "https://aiconference.com/wp-content/uploads/2025/09/Yegor-Denisov-Blanch-Will-AI-Replace-Software-Engineers_-.pptx.pdf"
+              },
+              {
+                "id": 30,
+                "source": "Uplevel (vendor). Can Generative AI Improve Developer Productivity? 16 Sep 2024",
+                "url": "https://uplevelteam.com/blog/genai-developers"
+              },
+              {
+                "id": 20,
+                "source": "Google Cloud DORA. Announcing the 2024 DORA report (Accelerate State of DevOps 2024)",
+                "url": "https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report"
+              },
+              {
+                "id": 21,
+                "source": "Google Cloud DORA. Impact of Generative AI in Software Development",
+                "url": "https://dora.dev/ai/gen-ai-report/report/"
+              },
+              {
+                "id": 1,
+                "source": "Becker, Rush, Barnes, Rein (METR). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv 2507.09089, v2, 25 Jul 2025",
+                "url": "https://arxiv.org/abs/2507.09089"
+              }
+            ]
+          },
+          "mid": {
+            "multiplier": 1.15,
+            "anchors": "Chen & Stratton, 655 firms: 12 months after agent adoption, Jira issues resolved +13.7% and epics +18.0%, both marginally insignificant, while pull requests rose 35.7%. DX's hours saved convert to 1.11 to 1.18 if fully redeployed.",
+            "citations": [
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              },
+              {
+                "id": 36,
+                "source": "DX (vendor). The State of AI Impact in Engineering: Q2 2026. Updated 22 Jul 2026",
+                "url": "https://getdx.com/blog/the-state-of-ai-impact-in-engineering-q2-2026/"
+              },
+              {
+                "id": 16,
+                "source": "Denisov-Blanch (Stanford Software Engineering Productivity Research Group). Will AI Replace Software Engineers? Our 100k-Engineer Study Says… Not So Fast. Conference slides, Sep 2025",
+                "url": "https://aiconference.com/wp-content/uploads/2025/09/Yegor-Denisov-Blanch-Will-AI-Replace-Software-Engineers_-.pptx.pdf"
+              }
+            ]
+          },
+          "high": {
+            "multiplier": 1.3,
+            "anchors": "Open-source releases +30% with autonomous agents (NBER). Microsoft's rollout of Claude Code and Copilot CLI: pull requests per engineer +24.0%, confidence interval up to +33.7%. Cui et al.: pull requests +26.08%. Chen & Stratton's upper bound on issues: +30.7%.",
+            "citations": [
+              {
+                "id": 10,
+                "source": "Demirer, Musolff, Yang. Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools. NBER Working Paper 35275, May 2026, revised Sep 2026",
+                "url": "https://www.nber.org/papers/w35275"
+              },
+              {
+                "id": 8,
+                "source": "Murphy-Hill, Butler, Savelieva (Microsoft). Adoption and Impact of Command-Line AI Coding Agents: A Study of Microsoft's Early 2026 Rollout of Claude Code and GitHub Copilot CLI. arXiv 2607.01418, 1 Jul 2026",
+                "url": "https://arxiv.org/abs/2607.01418"
+              },
+              {
+                "id": 7,
+                "source": "Cui, Demirer, Jaffe, Musolff, Peng, Salz. The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers. Working paper, Feb 2025",
+                "url": "https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf"
+              },
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              }
+            ]
+          }
+        }
+      },
+      "usage_profile": {
+        "profile_id": "vendor-figure-sample-v1",
+        "kind": "vendor_figure",
+        "label": "Anthropic-published typical cost (vendor figure): tokens derived from about $13 per developer per active day, not measured usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 454853,
+          "output": 227426,
+          "cache_write_5m": 727765,
+          "cache_write_1h": 1091647,
+          "cache_read": 12887500
+        },
+        "web_search_per_active_day": 3.0324,
+        "active_days_per_week": 3.5503,
+        "cache_hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        },
+        "source": {
+          "publisher": "Anthropic",
+          "title": "Manage costs effectively (Claude Code docs)",
+          "url": "https://code.claude.com/docs/en/costs",
+          "quote": "around $13 per developer per active day and $150-250 per developer per month",
+          "page_date": null,
+          "retrieved_on": "2026-11-18",
+          "basis": "A vendor figure: the page gives the average across enterprise deployments. It doesn't state its method, sample size, models or whether the cost is at list price."
+        },
+        "conversion": {
+          "from_profile": "illustrative-sample-v1",
+          "price_book_version": "anthropic-2026-11-16",
+          "target_cost_per_active_day_usd": 13,
+          "from_cost_per_active_day_usd": 8.57,
+          "scale_factor": 1.5162,
+          "cost_per_active_day_usd": 13.0,
+          "target_cost_per_month_usd": [
+            150,
+            250
+          ],
+          "cost_per_month_usd": 200.0,
+          "method": [
+            "Price one active developer-day of the illustrative sample profile (illustrative-sample-v1) at list price on price book anthropic-2026-11-16, with its own model mix and cache behaviour: $8.57 ($8.5742 before rounding).",
+            "Scale every token class and web search by 13 ÷ 8.5742 = 1.5162, rounded to whole tokens, so the same day costs $13.00.",
+            "Active days per week: the midpoint of $150-250 a month is $200; $200 ÷ $13 a day ÷ 52/12 weeks a month = 3.5503. That makes $200.00 a month."
+          ],
+          "assumptions": [
+            "Anthropic publishes a cost, not tokens. The split across token classes, the cache behaviour and the model mix are the illustrative sample profile's: invented numbers, not anyone's usage. A cheaper mix would turn the same cost into more tokens.",
+            "The figure is taken to be at list price. The page doesn't say, and it doesn't state its method, sample size or models.",
+            "Active days per week are derived, not published. They assume the daily and monthly figures describe the same developers on the same price basis.",
+            "The $13 holds at this profile's own model mix and cache behaviour on anthropic-2026-11-16. A request that sets its own mix or cache keeps these tokens and prices them its way, so its cost per day differs, as it does on a later price book.",
+            "Not measured usage and not a forecast: tokens consistent with the published cost under these assumptions."
+          ]
+        }
+      },
+      "notes": [
+        "The multiplier is an assumption, not a measurement of your team.",
+        "The public range is a judgment from published studies, not a published consensus. The evidence on agentic tools comes from companies and developers that chose when to adopt, not from randomized trials.",
+        "Output means delivered work per developer (issues, epics, releases), not task speed. Pull requests and commits rise much more than delivered work.",
+        "The range assumes heavy, near-daily use. Lighter use gives less.",
+        "Code review is the usual bottleneck. Without more review capacity, extra code may not become extra delivered work.",
+        "Quality and stability costs (warnings, complexity, incidents) are common in the studies and aren't netted out.",
+        "No study shows that fewer developers with agents match a larger team without them. Same-output mode assumes the work can be split among fewer people; coordination, absence cover and knowledge concentration aren't modelled.",
+        "Fewer developers doing more each use more tokens. On Team, usage beyond plan limits is billed as extra usage, which isn't estimated.",
+        "All AI figures are list prices, excluding tax and negotiated discounts. Developer cost is the client's own figure.",
+        "The multiplier is reached linearly over the first 6 weeks, so output over the period uses the average multiplier. Developers, cost and the break-even are at full speed."
+      ],
+      "cost_notes": [
+        "Usage is derived from a vendor's published average cost, not measured: Anthropic gives about $13 per developer per active day (Manage costs effectively (Claude Code docs), https://code.claude.com/docs/en/costs; the page has no date; retrieved 2026-11-18). The conversion to tokens and its assumptions are in usage_profile.conversion. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    }
+  },
+  "same_budget_high": {
+    "inputs": {
+      "team_size": 30,
+      "duration_weeks": 52,
+      "billing_model": "team",
+      "team_plan": {
+        "seat_type": "standard",
+        "billing_cycle": "annual"
+      },
+      "model_mix": {
+        "claude-sonnet-5-5": 0.6,
+        "claude-opus-5-5": 0.3,
+        "claude-haiku-5-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757
+      },
+      "usage_profile": "vendor_figure",
+      "developer_cost_usd_per_month": 9000,
+      "mode": "same_budget",
+      "multiplier": {
+        "source": "public",
+        "level": "high"
+      },
+      "usage_intensity": null,
+      "ramp_up_weeks": 0
+    },
+    "label": "Not a forecast. An illustration of the cost and output of AI-assisted development under an assumed productivity multiplier.",
+    "period": {
+      "weeks": 52,
+      "months": 12.0,
+      "basis": "Developer cost is pro rata over weeks × 12 ÷ 52 months; seats are billed for whole months"
+    },
+    "baseline": {
+      "developers": 30,
+      "developer_cost_usd": 3240000.0,
+      "output_developer_months": 360.0
+    },
+    "per_developer": {
+      "developer_cost_usd": 108000.0,
+      "ai_cost_at_measured_usage": {
+        "api": {
+          "seats_usd": 0.0,
+          "usage_usd": 2400.0,
+          "basis": "Every token at API list price, plus web search"
+        },
+        "team": {
+          "seats_usd": 240.0,
+          "usage_usd": 0.0,
+          "basis": "12 seat-months × $20 (standard, billed annually); usage beyond plan limits not estimated",
+          "extra_usage": "not_estimated"
+        },
+        "enterprise": {
+          "seats_usd": 240.0,
+          "usage_usd": 2400.0,
+          "basis": "12 seat-months × $20 (billed annually), plus usage at API list price"
+        }
+      }
+    },
+    "break_even": {
+      "api": {
+        "multiplier": 1.0227,
+        "percent_more": 2.3,
+        "ai_cost_per_developer_usd": 2454.55,
+        "sentence": "AI pays for itself if each developer delivers at least 2.3% more."
+      },
+      "team": {
+        "multiplier": 1.0022,
+        "percent_more": 0.3,
+        "ai_cost_per_developer_usd": 240.0,
+        "sentence": "AI pays for itself if each developer delivers at least 0.3% more."
+      },
+      "enterprise": {
+        "multiplier": 1.025,
+        "percent_more": 2.6,
+        "ai_cost_per_developer_usd": 2700.0,
+        "sentence": "AI pays for itself if each developer delivers at least 2.6% more."
+      }
+    },
+    "scenarios": {
+      "low": {
+        "multiplier": {
+          "tier": "public",
+          "level": "low",
+          "value": 1.0
+        },
+        "usage_intensity": 1.0,
+        "average_multiplier": 1.0,
+        "by_billing_model": {
+          "api": {
+            "developers": 29,
+            "developers_unrounded": 29.35,
+            "developer_cost_usd": 3132000.0,
+            "seats_usd": 0.0,
+            "usage_usd": 69600.06,
+            "ai_cost_usd": 69600.06,
+            "total_usd": 3201600.06,
+            "saving_usd": 38399.94,
+            "output_developer_months": 348.0,
+            "extra_output_developer_months": -12.0
+          },
+          "team": {
+            "developers": 29,
+            "developers_unrounded": 29.93,
+            "developer_cost_usd": 3132000.0,
+            "seats_usd": 6960.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 6960.0,
+            "total_usd": 3138960.0,
+            "saving_usd": 101040.0,
+            "output_developer_months": 348.0,
+            "extra_output_developer_months": -12.0,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 29,
+            "developers_unrounded": 29.28,
+            "developer_cost_usd": 3132000.0,
+            "seats_usd": 6960.0,
+            "usage_usd": 69600.06,
+            "ai_cost_usd": 76560.06,
+            "total_usd": 3208560.06,
+            "saving_usd": 31439.94,
+            "output_developer_months": 348.0,
+            "extra_output_developer_months": -12.0
+          }
+        }
+      },
+      "mid": {
+        "multiplier": {
+          "tier": "public",
+          "level": "mid",
+          "value": 1.15
+        },
+        "usage_intensity": 1.15,
+        "average_multiplier": 1.15,
+        "by_billing_model": {
+          "api": {
+            "developers": 29,
+            "developers_unrounded": 29.25,
+            "developer_cost_usd": 3132000.0,
+            "seats_usd": 0.0,
+            "usage_usd": 80040.07,
+            "ai_cost_usd": 80040.07,
+            "total_usd": 3212040.07,
+            "saving_usd": 27959.93,
+            "output_developer_months": 400.2,
+            "extra_output_developer_months": 40.2
+          },
+          "team": {
+            "developers": 29,
+            "developers_unrounded": 29.93,
+            "developer_cost_usd": 3132000.0,
+            "seats_usd": 6960.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 6960.0,
+            "total_usd": 3138960.0,
+            "saving_usd": 101040.0,
+            "output_developer_months": 400.2,
+            "extra_output_developer_months": 40.2,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 29,
+            "developers_unrounded": 29.19,
+            "developer_cost_usd": 3132000.0,
+            "seats_usd": 6960.0,
+            "usage_usd": 80040.07,
+            "ai_cost_usd": 87000.07,
+            "total_usd": 3219000.07,
+            "saving_usd": 20999.93,
+            "output_developer_months": 400.2,
+            "extra_output_developer_months": 40.2
+          }
+        }
+      },
+      "high": {
+        "multiplier": {
+          "tier": "public",
+          "level": "high",
+          "value": 1.3
+        },
+        "usage_intensity": 1.3,
+        "average_multiplier": 1.3,
+        "by_billing_model": {
+          "api": {
+            "developers": 29,
+            "developers_unrounded": 29.16,
+            "developer_cost_usd": 3132000.0,
+            "seats_usd": 0.0,
+            "usage_usd": 90480.08,
+            "ai_cost_usd": 90480.08,
+            "total_usd": 3222480.08,
+            "saving_usd": 17519.92,
+            "output_developer_months": 452.4,
+            "extra_output_developer_months": 92.4
+          },
+          "team": {
+            "developers": 29,
+            "developers_unrounded": 29.93,
+            "developer_cost_usd": 3132000.0,
+            "seats_usd": 6960.0,
+            "usage_usd": 0.0,
+            "ai_cost_usd": 6960.0,
+            "total_usd": 3138960.0,
+            "saving_usd": 101040.0,
+            "output_developer_months": 452.4,
+            "extra_output_developer_months": 92.4,
+            "extra_usage": "not_estimated"
+          },
+          "enterprise": {
+            "developers": 29,
+            "developers_unrounded": 29.09,
+            "developer_cost_usd": 3132000.0,
+            "seats_usd": 6960.0,
+            "usage_usd": 90480.08,
+            "ai_cost_usd": 97440.08,
+            "total_usd": 3229440.08,
+            "saving_usd": 10559.92,
+            "output_developer_months": 452.4,
+            "extra_output_developer_months": 92.4
+          }
+        }
+      }
+    },
+    "selected": "high",
+    "headline": {
+      "billing_model": "team",
+      "mode": "same_budget",
+      "scenario": "high",
+      "multiplier": 1.3,
+      "break_even_multiplier": 1.0022,
+      "sentence": "AI pays for itself if each developer delivers at least 0.3% more.",
+      "developers": 29,
+      "total_usd": 3138960.0,
+      "saving_usd": 101040.0,
+      "extra_output_developer_months": 92.4
+    },
+    "evidence_tier": "public",
+    "evidence_version": "public-2026-11-12",
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27",
+    "assumptions": {
+      "evidence": {
+        "tier": "public",
+        "version": "public-2026-11-12",
+        "researched_on": "2026-11-12",
+        "basis": "A judgment from published studies, not a published consensus. It assumes a team that uses an agentic coding tool on most working days. Output means delivered work per developer (issues, epics, releases), not task speed.",
+        "above_high": "Above 1.3, the published support is intermediate metrics (pull requests, commits, lines) or self-reports, so a higher multiplier is only offered as a custom value.",
+        "levels": {
+          "low": {
+            "multiplier": 1.0,
+            "anchors": "No measurable gain in delivered output: firm-level results for completion-only assistants, and company-level throughput data. METR measured experienced developers 19% slower on their own mature repositories in 2025.",
+            "citations": [
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              },
+              {
+                "id": 28,
+                "source": "Faros AI (vendor). The AI Productivity Paradox Report 2025. 23 Jul 2025",
+                "url": "https://www.faros.ai/blog/ai-productivity-paradox-report-2025"
+              },
+              {
+                "id": 16,
+                "source": "Denisov-Blanch (Stanford Software Engineering Productivity Research Group). Will AI Replace Software Engineers? Our 100k-Engineer Study Says… Not So Fast. Conference slides, Sep 2025",
+                "url": "https://aiconference.com/wp-content/uploads/2025/09/Yegor-Denisov-Blanch-Will-AI-Replace-Software-Engineers_-.pptx.pdf"
+              },
+              {
+                "id": 30,
+                "source": "Uplevel (vendor). Can Generative AI Improve Developer Productivity? 16 Sep 2024",
+                "url": "https://uplevelteam.com/blog/genai-developers"
+              },
+              {
+                "id": 20,
+                "source": "Google Cloud DORA. Announcing the 2024 DORA report (Accelerate State of DevOps 2024)",
+                "url": "https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report"
+              },
+              {
+                "id": 21,
+                "source": "Google Cloud DORA. Impact of Generative AI in Software Development",
+                "url": "https://dora.dev/ai/gen-ai-report/report/"
+              },
+              {
+                "id": 1,
+                "source": "Becker, Rush, Barnes, Rein (METR). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv 2507.09089, v2, 25 Jul 2025",
+                "url": "https://arxiv.org/abs/2507.09089"
+              }
+            ]
+          },
+          "mid": {
+            "multiplier": 1.15,
+            "anchors": "Chen & Stratton, 655 firms: 12 months after agent adoption, Jira issues resolved +13.7% and epics +18.0%, both marginally insignificant, while pull requests rose 35.7%. DX's hours saved convert to 1.11 to 1.18 if fully redeployed.",
+            "citations": [
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              },
+              {
+                "id": 36,
+                "source": "DX (vendor). The State of AI Impact in Engineering: Q2 2026. Updated 22 Jul 2026",
+                "url": "https://getdx.com/blog/the-state-of-ai-impact-in-engineering-q2-2026/"
+              },
+              {
+                "id": 16,
+                "source": "Denisov-Blanch (Stanford Software Engineering Productivity Research Group). Will AI Replace Software Engineers? Our 100k-Engineer Study Says… Not So Fast. Conference slides, Sep 2025",
+                "url": "https://aiconference.com/wp-content/uploads/2025/09/Yegor-Denisov-Blanch-Will-AI-Replace-Software-Engineers_-.pptx.pdf"
+              }
+            ]
+          },
+          "high": {
+            "multiplier": 1.3,
+            "anchors": "Open-source releases +30% with autonomous agents (NBER). Microsoft's rollout of Claude Code and Copilot CLI: pull requests per engineer +24.0%, confidence interval up to +33.7%. Cui et al.: pull requests +26.08%. Chen & Stratton's upper bound on issues: +30.7%.",
+            "citations": [
+              {
+                "id": 10,
+                "source": "Demirer, Musolff, Yang. Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools. NBER Working Paper 35275, May 2026, revised Sep 2026",
+                "url": "https://www.nber.org/papers/w35275"
+              },
+              {
+                "id": 8,
+                "source": "Murphy-Hill, Butler, Savelieva (Microsoft). Adoption and Impact of Command-Line AI Coding Agents: A Study of Microsoft's Early 2026 Rollout of Claude Code and GitHub Copilot CLI. arXiv 2607.01418, 1 Jul 2026",
+                "url": "https://arxiv.org/abs/2607.01418"
+              },
+              {
+                "id": 7,
+                "source": "Cui, Demirer, Jaffe, Musolff, Peng, Salz. The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers. Working paper, Feb 2025",
+                "url": "https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf"
+              },
+              {
+                "id": 9,
+                "source": "Chen, Stratton (Harvard). Artificial Intelligence in the Firm: Bottlenecks in Software Production. Job market paper, version of 9 Nov 2026",
+                "url": "https://fion.ac/jellyfish.pdf"
+              }
+            ]
+          }
+        }
+      },
+      "usage_profile": {
+        "profile_id": "vendor-figure-sample-v1",
+        "kind": "vendor_figure",
+        "label": "Anthropic-published typical cost (vendor figure): tokens derived from about $13 per developer per active day, not measured usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 454853,
+          "output": 227426,
+          "cache_write_5m": 727765,
+          "cache_write_1h": 1091647,
+          "cache_read": 12887500
+        },
+        "web_search_per_active_day": 3.0324,
+        "active_days_per_week": 3.5503,
+        "cache_hit_rate": 0.8499999835111546,
+        "write_1h_share": 0.5999998900743757,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        },
+        "source": {
+          "publisher": "Anthropic",
+          "title": "Manage costs effectively (Claude Code docs)",
+          "url": "https://code.claude.com/docs/en/costs",
+          "quote": "around $13 per developer per active day and $150-250 per developer per month",
+          "page_date": null,
+          "retrieved_on": "2026-11-18",
+          "basis": "A vendor figure: the page gives the average across enterprise deployments. It doesn't state its method, sample size, models or whether the cost is at list price."
+        },
+        "conversion": {
+          "from_profile": "illustrative-sample-v1",
+          "price_book_version": "anthropic-2026-11-16",
+          "target_cost_per_active_day_usd": 13,
+          "from_cost_per_active_day_usd": 8.57,
+          "scale_factor": 1.5162,
+          "cost_per_active_day_usd": 13.0,
+          "target_cost_per_month_usd": [
+            150,
+            250
+          ],
+          "cost_per_month_usd": 200.0,
+          "method": [
+            "Price one active developer-day of the illustrative sample profile (illustrative-sample-v1) at list price on price book anthropic-2026-11-16, with its own model mix and cache behaviour: $8.57 ($8.5742 before rounding).",
+            "Scale every token class and web search by 13 ÷ 8.5742 = 1.5162, rounded to whole tokens, so the same day costs $13.00.",
+            "Active days per week: the midpoint of $150-250 a month is $200; $200 ÷ $13 a day ÷ 52/12 weeks a month = 3.5503. That makes $200.00 a month."
+          ],
+          "assumptions": [
+            "Anthropic publishes a cost, not tokens. The split across token classes, the cache behaviour and the model mix are the illustrative sample profile's: invented numbers, not anyone's usage. A cheaper mix would turn the same cost into more tokens.",
+            "The figure is taken to be at list price. The page doesn't say, and it doesn't state its method, sample size or models.",
+            "Active days per week are derived, not published. They assume the daily and monthly figures describe the same developers on the same price basis.",
+            "The $13 holds at this profile's own model mix and cache behaviour on anthropic-2026-11-16. A request that sets its own mix or cache keeps these tokens and prices them its way, so its cost per day differs, as it does on a later price book.",
+            "Not measured usage and not a forecast: tokens consistent with the published cost under these assumptions."
+          ]
+        }
+      },
+      "notes": [
+        "The multiplier is an assumption, not a measurement of your team.",
+        "The public range is a judgment from published studies, not a published consensus. The evidence on agentic tools comes from companies and developers that chose when to adopt, not from randomized trials.",
+        "Output means delivered work per developer (issues, epics, releases), not task speed. Pull requests and commits rise much more than delivered work.",
+        "The range assumes heavy, near-daily use. Lighter use gives less.",
+        "Code review is the usual bottleneck. Without more review capacity, extra code may not become extra delivered work.",
+        "Quality and stability costs (warnings, complexity, incidents) are common in the studies and aren't netted out.",
+        "No study shows that fewer developers with agents match a larger team without them. Same-output mode assumes the work can be split among fewer people; coordination, absence cover and knowledge concentration aren't modelled.",
+        "Fewer developers doing more each use more tokens. On Team, usage beyond plan limits is billed as extra usage, which isn't estimated.",
+        "All AI figures are list prices, excluding tax and negotiated discounts. Developer cost is the client's own figure."
+      ],
+      "cost_notes": [
+        "Usage is derived from a vendor's published average cost, not measured: Anthropic gives about $13 per developer per active day (Manage costs effectively (Claude Code docs), https://code.claude.com/docs/en/costs; the page has no date; retrieved 2026-11-18). The conversion to tokens and its assumptions are in usage_profile.conversion. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    }
+  }
+}

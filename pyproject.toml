@@ -1,0 +1,54 @@
+[project]
+name = "x402-cost-api"
+version = "0.2.0"
+description = "Espeo AI SDLC Cost API: LLM token prices paid per call with x402 v2 (USDC on Base Sepolia)"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "x402[fastapi,httpx,evm]==2.29.0",
+    "fastapi>=0.115",
+    "httpx>=0.28",
+    "python-dotenv>=1.2.1",
+    "pyyaml>=6.0.3",
+    "uvicorn[standard]>=0.40.0",
+    "cdp-sdk>=1.40",
+    "markdown-it-py>=4.2",
+]
+
+[dependency-groups]
+dev = [
+    "openapi-schema-validator>=0.9.0",
+    "openapi-spec-validator>=0.7",
+    "openpyxl>=3.1.5",
+    "pytest>=9.1.1",
+    "respx>=0.23.1",
+    "ruff>=0.17.2",
+]
+
+[tool.uv]
+# Same supply-chain guard as handson/ and the upstream examples: ignore releases younger than 3 days.
+exclude-newer = "3 days"
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# The live acceptance run in acceptance/ pays test USDC, so only `-m accept` (make accept) selects it.
+addopts = ["-m", "not accept"]
+markers = ["accept: live SPEC §8 acceptance run against BASE_URL; pays test USDC (make accept)"]
+
+[tool.ruff]
+line-length = 120
+# handson/ keeps the upstream examples as they were run.
+extend-exclude = ["handson"]
+
+[tool.ruff.lint]
+extend-select = ["B", "I", "UP"]
+
+[tool.ruff.lint.isort]
+# The SDK gets its own import block, as in app/main.py.
+section-order = ["future", "standard-library", "third-party", "x402", "first-party", "local-folder"]
+known-first-party = ["acceptance", "app", "client", "fakes", "template"]
+
+[tool.ruff.lint.isort.sections]
+x402 = ["x402"]

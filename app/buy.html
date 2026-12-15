@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy a report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --bg: #ffffff; --muted: #59636e; --line: #d1d9e0;
+  --panel: #f6f8fa; --link: #0969da; --accent: #1f6feb; --accent-fg: #ffffff; --ok: #1a7f37; --bad: #cf222e;
+  --note: #fff8c5; --note-line: #d4a72c; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --bg: #0d1117; --muted: #9198a1; --line: #3d444d; --panel: #151b23; --link: #4493f8;
+    --accent: #2f81f7; --ok: #3fb950; --bad: #f85149; --note: #2b2111; --note-line: #9e6a03; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: 2rem 16px 4rem; }
+a { color: var(--link); }
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 1.9rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
+h3 { font-size: 1.05rem; margin: 0; }
+.formats, .muted { color: var(--muted); }
+.formats { font-size: 0.9rem; margin: 0 0 1.5rem; }
+.lead { font-size: 1.1rem; margin: 0 0 1rem; }
+.note { background: var(--note); border: 1px solid var(--note-line); border-radius: 6px; padding: 0.75rem 1rem;
+  margin: 0 0 1.5rem; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; margin: 0 0 1.25rem; }
+.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.product { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; display: flex; flex-direction: column;
+  gap: 0.6rem; background: var(--panel); }
+.product header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.price { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.product p { margin: 0; }
+label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.95rem; }
+label.check { flex-direction: row; align-items: center; gap: 0.5rem; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+input, select { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 0.4rem 0.55rem; min-width: 0; }
+input[type="checkbox"] { width: 1rem; height: 1rem; }
+fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 0.5rem 0.75rem 0.75rem; margin: 0; }
+legend { font-size: 0.9rem; color: var(--muted); padding: 0 0.25rem; }
+button { font: inherit; font-weight: 600; border-radius: 6px; padding: 0.55rem 1rem; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg); }
+button.secondary { background: transparent; color: var(--fg); border-color: var(--line); font-weight: 500; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+.product button[type="submit"] { margin-top: auto; }
+.field-note { color: var(--bad); font-size: 0.95rem; }
+.field-note:empty { margin-bottom: -0.6rem; }
+.wallet-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0.75rem 0 0; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+.status { margin: 0.75rem 0 0; min-height: 1.6em; }
+.status.ok { color: var(--ok); }
+.status.bad { color: var(--bad); }
+.headline { font-size: 2rem; font-weight: 700; margin: 0.25rem 0 0; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; margin: 0.5rem 0 1.25rem; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--line); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tr.picked td { font-weight: 600; }
+.tag { display: inline-block; font-size: 0.75rem; border: 1px solid var(--line); border-radius: 999px;
+  padding: 0 0.45rem; margin-left: 0.35rem; color: var(--muted); font-weight: 500; }
+#report h3 { margin: 1.25rem 0 0.25rem; }
+#report ul { margin: 0.25rem 0 1rem; padding-left: 1.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+[hidden] { display: none !important; }
+@media (max-width: 30rem) { .row { grid-template-columns: 1fr; } .headline { font-size: 1.6rem; } }
+/* The value form and its result */
+.product.wide { grid-column: 1 / -1; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.6rem 1rem;
+  align-items: end; }
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.75rem;
+  margin: 0.75rem 0 1rem; }
+.compare .panel { border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem 1rem; background: var(--panel); }
+.compare .panel p { margin: 0; }
+.compare .headline { font-size: 1.5rem; }
+.tag.own { border-color: var(--accent); color: var(--accent); }
+.tag.bench { border-color: var(--line); color: var(--muted); }
+.tag.warn { border-color: var(--note-line); color: var(--fg); background: var(--note); white-space: nowrap; margin-left: 0; }
+.nowrap { white-space: nowrap; }
+.breakeven { margin: 0.5rem 0 1rem; }
+</style>
+<script src="/buy.js" defer></script>
+</head>
+<body>
+<main>
+<p class="formats">Building an agent? It pays per call on its own: <a href="/guide">the agent guide</a>,
+<a href="/docs">the API reference</a>.</p>
+
+<h1>Buy a report</h1>
+<p class="lead">AI agents buy these reports from the API one call at a time. You can buy the same reports here,
+paying from a browser wallet.</p>
+<p class="note"><strong>Test network.</strong> Payments run on Base Sepolia in test USDC, which has no value.
+Get free test USDC at <a href="https://faucet.circle.com/" target="_blank" rel="noopener">faucet.circle.com</a>
+(choose Base Sepolia). The network fee is paid for you, so you need no ETH.</p>
+
+<section class="card" aria-labelledby="wallet-title">
+  <h2 id="wallet-title">1. Connect a wallet</h2>
+  <p class="muted">A browser extension wallet, such as MetaMask, Coinbase Wallet or Rabby. Nothing moves until you
+  approve a payment in it.</p>
+  <div class="wallet-bar">
+    <select id="wallet-choice" aria-label="Wallet" hidden></select>
+    <button type="button" id="connect">Connect wallet</button>
+  </div>
+  <dl class="facts" id="wallet-facts" hidden>
+    <dt>Wallet</dt><dd class="mono" id="wallet-address"></dd>
+    <dt>Network</dt><dd id="wallet-network"></dd>
+    <dt>Test USDC</dt><dd id="wallet-balance"></dd>
+  </dl>
+  <p class="status" id="wallet-status" role="status"></p>
+</section>
+
+<section class="card" aria-labelledby="products-title">
+  <h2 id="products-title">2. Choose a report</h2>
+  <div class="products">
+    <form class="product" id="token-prices-form" novalidate>
+      <header><h3>LLM token prices</h3><span class="price" data-route="GET /v1/token-prices">…</span></header>
+      <p>A dated snapshot of LLM list prices in USD per 1M tokens: input, output and prompt caching, by model.</p>
+      <label>Vendors <span class="muted">(optional, comma-separated)</span>
+        <input name="vendor" list="vendor-options" maxlength="200" autocomplete="off"
+          aria-describedby="token-prices-note"></label>
+      <label>Model name contains <span class="muted">(optional)</span>
+        <input name="model" list="model-options" maxlength="100" autocomplete="off"
+          aria-describedby="token-prices-note"></label>
+      <datalist id="vendor-options"></datalist>
+      <datalist id="model-options"></datalist>
+      <label class="check"><input type="checkbox" name="include_stale"> Include prices last seen 14+ days
+        before the snapshot</label>
+      <p class="field-note" id="token-prices-note" role="status"></p>
+      <button type="submit" data-label="Buy the price report">Buy the price report</button>
+    </form>
+
+    <form class="product" id="estimate-form" novalidate>
+      <header><h3>Team cost estimate</h3><span class="price" data-route="POST /v1/estimate">…</span></header>
+      <p>What AI-assisted development costs for your team over time: at API list price and under each Claude
+      billing model.</p>
+      <div class="row">
+        <label>Developers <input name="team_size" type="number" min="1" max="1000" step="1" value="8" required></label>
+        <label>Weeks <input name="duration_weeks" type="number" min="1" max="104" step="1" value="13" required></label>
+      </div>
+      <label class="check"><input type="checkbox" name="usage_profile" value="vendor_figure"
+          aria-describedby="usage-profile-help"> Generally accepted usage</label>
+      <p class="muted" id="usage-profile-help">Haven't measured your team? Tick this to use Anthropic's published
+      average of about $13 per developer per active day, a vendor figure converted to tokens, instead of one
+      developer's measured usage. The report shows the source and the conversion.</p>
+      <label>Headline figure
+        <select name="billing_model">
+          <option value="team" selected>Team plan</option>
+          <option value="enterprise">Enterprise plan</option>
+          <option value="api">API, pay as you go</option>
+        </select></label>
+      <fieldset>
+        <legend>Plan seats</legend>
+        <div class="row">
+          <label>Seat type
+            <select name="seat_type">
+              <option value="premium" selected>Premium</option>
+              <option value="standard">Standard</option>
+            </select></label>
+          <label>Billed
+            <select name="billing_cycle">
+              <option value="monthly" selected>Monthly</option>
+              <option value="annual">Annually</option>
+            </select></label>
+        </div>
+      </fieldset>
+      <button type="submit" data-label="Buy the estimate">Buy the estimate</button>
+    </form>
+
+    <form class="product wide" id="value-form" novalidate>
+      <header><h3>Is AI worth it for your team?</h3><span class="price" data-route="POST /v1/value">…</span></header>
+      <p>What your team costs today, next to what it costs with AI-assisted development: the developers you would
+      need, the AI cost under each Claude billing model, the saving or the extra output, and the point where AI pays
+      for itself. It is an illustration under an assumed productivity gain, not a forecast.</p>
+      <div class="fields">
+        <label>Developers today <input name="team_size" type="number" min="1" max="1000" step="1" value="8" required></label>
+        <label>Weeks <input name="duration_weeks" type="number" min="1" max="104" step="1" value="12" required></label>
+        <label>Cost of one developer per hour, in USD
+          <input name="developer_cost_usd_per_hour" type="number" min="0" step="any" inputmode="decimal"
+            autocomplete="off" required aria-describedby="value-cost-help value-benchmark"></label>
+        <label>Hours worked per developer per month
+          <input name="hours_per_month" type="number" min="0" max="744" step="any" inputmode="decimal"
+            autocomplete="off" required aria-describedby="value-cost-help value-benchmark"></label>
+      </div>
+      <p class="muted" id="value-cost-help">Use your own figures: salary, taxes, benefits and overhead, divided by the
+      hours worked. Both boxes start with a public benchmark, which you can replace.</p>
+      <p class="muted" id="value-benchmark"></p>
+      <p class="muted" id="value-monthly" role="status" aria-live="polite"></p>
+      <div class="fields">
+        <label>Compare
+          <select name="mode">
+            <option value="same_output" selected>Same output, fewer developers</option>
+            <option value="same_team">Same team, more output</option>
+            <option value="same_budget">Same budget, a team with AI</option>
+          </select></label>
+        <label>Productivity with AI
+          <select name="multiplier_kind">
+            <option value="public_mid" selected>Public evidence: mid (default)</option>
+            <option value="public_low">Public evidence: low</option>
+            <option value="public_high">Public evidence: high</option>
+            <option value="custom_value">My own multiplier</option>
+            <option value="custom_parts">My own share and speed-up</option>
+          </select></label>
+        <label>Headline figure
+          <select name="billing_model">
+            <option value="team" selected>Team plan</option>
+            <option value="enterprise">Enterprise plan</option>
+            <option value="api">API, pay as you go</option>
+          </select></label>
+      </div>
+      <label data-own="custom_value" hidden>Your multiplier
+        <span class="muted">(1 to 5. Twelve people without AI against four with it is 3)</span>
+        <input name="multiplier_value" type="number" min="1" max="5" step="any" inputmode="decimal"></label>
+      <div class="fields" data-own="custom_parts" hidden>
+        <label>Share of the work AI affects <span class="muted">(percent, above 0 up to 100)</span>
+          <input name="share_percent" type="number" min="0" max="100" step="any" inputmode="decimal"></label>
+        <label>How many times faster that share gets <span class="muted">(1 to 100)</span>
+          <input name="speedup" type="number" min="1" max="100" step="any" inputmode="decimal"></label>
+      </div>
+      <fieldset>
+        <legend>Plan seats</legend>
+        <div class="row">
+          <label>Seat type
+            <select name="seat_type">
+              <option value="premium" selected>Premium</option>
+              <option value="standard">Standard</option>
+            </select></label>
+          <label>Billed
+            <select name="billing_cycle">
+              <option value="monthly" selected>Monthly</option>
+              <option value="annual">Annually</option>
+            </select></label>
+        </div>
+      </fieldset>
+      <p class="field-note" id="value-note" role="status"></p>
+      <button type="submit" data-label="Buy the value result">Buy the value result</button>
+    </form>
+  </div>
+</section>
+
+<section class="card" id="result" aria-labelledby="result-title" hidden>
+  <h2 id="result-title">3. Your report</h2>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <dl class="facts" id="receipt" hidden>
+    <dt>Paid</dt><dd id="receipt-amount"></dd>
+    <dt>Transaction</dt><dd class="mono" id="receipt-tx"></dd>
+  </dl>
+  <div id="report"></div>
+  <div class="actions" id="report-actions" hidden>
+    <button type="button" class="secondary" id="download">Download JSON</button>
+  </div>
+</section>
+</main>
+</body>
+</html>

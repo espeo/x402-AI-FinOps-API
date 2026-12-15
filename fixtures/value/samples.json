@@ -1,0 +1,55 @@
+{
+  "_comment": "Sample data. Request bodies for POST /v1/value: every mode, all three public multiplier levels and both kinds of custom multiplier appear at least once. Developer costs are round invented figures, not anyone's rates. expected.json holds the answers on the illustrative-sample-v1 profile; expected_vendor_figure.json the answers to the same bodies with \"usage_profile\": \"vendor_figure\" added.",
+  "default": {
+    "team_size": 5,
+    "developer_cost_usd_per_month": 8000
+  },
+  "public_low_api": {
+    "team_size": 3,
+    "duration_weeks": 8,
+    "billing_model": "api",
+    "developer_cost_usd_per_month": 6000,
+    "multiplier": {
+      "source": "public",
+      "level": "low"
+    }
+  },
+  "custom_value": {
+    "team_size": 12,
+    "duration_weeks": 26,
+    "developer_cost_usd_per_month": 10000,
+    "mode": "same_output",
+    "multiplier": {
+      "source": "custom",
+      "value": 2
+    }
+  },
+  "share_speedup": {
+    "team_size": 10,
+    "duration_weeks": 13,
+    "billing_model": "enterprise",
+    "developer_cost_usd_per_month": 7000,
+    "mode": "same_team",
+    "multiplier": {
+      "source": "custom",
+      "share": 0.4,
+      "speedup": 3
+    },
+    "usage_intensity": 2,
+    "ramp_up_weeks": 6
+  },
+  "same_budget_high": {
+    "team_size": 30,
+    "duration_weeks": 52,
+    "developer_cost_usd_per_month": 9000,
+    "mode": "same_budget",
+    "team_plan": {
+      "seat_type": "standard",
+      "billing_cycle": "annual"
+    },
+    "multiplier": {
+      "source": "public",
+      "level": "high"
+    }
+  }
+}

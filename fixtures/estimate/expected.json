@@ -1,0 +1,937 @@
+{
+  "default": {
+    "inputs": {
+      "team_size": 5,
+      "duration_weeks": 12,
+      "billing_model": "team",
+      "team_plan": {
+        "seat_type": "premium",
+        "billing_cycle": "monthly"
+      },
+      "model_mix": {
+        "claude-sonnet-5-5": 0.6,
+        "claude-opus-5-5": 0.3,
+        "claude-haiku-5-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.85,
+        "write_1h_share": 0.6
+      },
+      "usage_profile": "reference"
+    },
+    "tokens_by_class": {
+      "input": 72000000,
+      "output": 36000000,
+      "cache_write_5m": 115200000,
+      "cache_write_1h": 172800000,
+      "cache_read": 2040000000
+    },
+    "by_model": [
+      {
+        "model_id": "claude-sonnet-5-5",
+        "share": 0.6,
+        "tokens_by_class": {
+          "input": 43200000,
+          "output": 21600000,
+          "cache_write_5m": 69120000,
+          "cache_write_1h": 103680000,
+          "cache_read": 1224000000
+        },
+        "list_cost_by_class": {
+          "input": 86.4,
+          "output": 216.0,
+          "cache_write_5m": 172.8,
+          "cache_write_1h": 414.72,
+          "cache_read": 122.4
+        },
+        "list_cost_usd": 1012.32
+      },
+      {
+        "model_id": "claude-opus-5-5",
+        "share": 0.3,
+        "tokens_by_class": {
+          "input": 21600000,
+          "output": 10800000,
+          "cache_write_5m": 34560000,
+          "cache_write_1h": 51840000,
+          "cache_read": 612000000
+        },
+        "list_cost_by_class": {
+          "input": 86.4,
+          "output": 216.0,
+          "cache_write_5m": 172.8,
+          "cache_write_1h": 414.72,
+          "cache_read": 122.4
+        },
+        "list_cost_usd": 1012.32
+      },
+      {
+        "model_id": "claude-haiku-5-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 7200000,
+          "output": 3600000,
+          "cache_write_5m": 11520000,
+          "cache_write_1h": 17280000,
+          "cache_read": 204000000
+        },
+        "list_cost_by_class": {
+          "input": 2.16,
+          "output": 5.4,
+          "cache_write_5m": 4.32,
+          "cache_write_1h": 10.37,
+          "cache_read": 6.12
+        },
+        "list_cost_usd": 28.37
+      }
+    ],
+    "list_cost_usd": 2057.81,
+    "list_cost_by_class": {
+      "input": 174.96,
+      "output": 437.4,
+      "cache_write_5m": 349.92,
+      "cache_write_1h": 839.81,
+      "cache_read": 250.92,
+      "web": 4.8
+    },
+    "cost_by_billing_model": {
+      "api": {
+        "total_usd": 2057.81,
+        "basis": "Every token at API list price, plus web search"
+      },
+      "team": {
+        "total_usd": 1875.0,
+        "basis": "15 seat-months × $125 (premium, billed monthly); usage beyond plan limits not estimated",
+        "seat_months": 15,
+        "seat_price_usd": 125.0,
+        "extra_usage": "not_estimated"
+      },
+      "enterprise": {
+        "total_usd": 2357.81,
+        "basis": "15 seat-months × $20 (billed annually), plus usage at API list price",
+        "seat_months": 15,
+        "seat_price_usd": 20.0
+      }
+    },
+    "headline": {
+      "billing_model": "team",
+      "total_usd": 1875.0
+    },
+    "leverage_ratio": 1.1,
+    "assumptions": {
+      "usage_profile": {
+        "profile_id": "illustrative-sample-v1",
+        "kind": "illustrative",
+        "label": "Invented numbers, not anyone's usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 300000,
+          "output": 150000,
+          "cache_write_5m": 480000,
+          "cache_write_1h": 720000,
+          "cache_read": 8500000
+        },
+        "web_search_per_active_day": 2,
+        "active_days_per_week": 4,
+        "cache_hit_rate": 0.85,
+        "write_1h_share": 0.6,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        }
+      },
+      "notes": [
+        "Usage comes from an illustrative profile with invented numbers, not from anyone's ledger. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    },
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27"
+  },
+  "small": {
+    "inputs": {
+      "team_size": 1,
+      "duration_weeks": 1,
+      "billing_model": "api",
+      "team_plan": {
+        "seat_type": "standard",
+        "billing_cycle": "monthly"
+      },
+      "model_mix": {
+        "claude-sonnet-5-5": 0.6,
+        "claude-opus-5-5": 0.3,
+        "claude-haiku-5-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.85,
+        "write_1h_share": 0.6
+      },
+      "usage_profile": "reference"
+    },
+    "tokens_by_class": {
+      "input": 1200000,
+      "output": 600000,
+      "cache_write_5m": 1920000,
+      "cache_write_1h": 2880000,
+      "cache_read": 34000000
+    },
+    "by_model": [
+      {
+        "model_id": "claude-sonnet-5-5",
+        "share": 0.6,
+        "tokens_by_class": {
+          "input": 720000,
+          "output": 360000,
+          "cache_write_5m": 1152000,
+          "cache_write_1h": 1728000,
+          "cache_read": 20400000
+        },
+        "list_cost_by_class": {
+          "input": 1.44,
+          "output": 3.6,
+          "cache_write_5m": 2.88,
+          "cache_write_1h": 6.91,
+          "cache_read": 2.04
+        },
+        "list_cost_usd": 16.87
+      },
+      {
+        "model_id": "claude-opus-5-5",
+        "share": 0.3,
+        "tokens_by_class": {
+          "input": 360000,
+          "output": 180000,
+          "cache_write_5m": 576000,
+          "cache_write_1h": 864000,
+          "cache_read": 10200000
+        },
+        "list_cost_by_class": {
+          "input": 1.44,
+          "output": 3.6,
+          "cache_write_5m": 2.88,
+          "cache_write_1h": 6.91,
+          "cache_read": 2.04
+        },
+        "list_cost_usd": 16.87
+      },
+      {
+        "model_id": "claude-haiku-5-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 120000,
+          "output": 60000,
+          "cache_write_5m": 192000,
+          "cache_write_1h": 288000,
+          "cache_read": 3400000
+        },
+        "list_cost_by_class": {
+          "input": 0.04,
+          "output": 0.09,
+          "cache_write_5m": 0.07,
+          "cache_write_1h": 0.17,
+          "cache_read": 0.1
+        },
+        "list_cost_usd": 0.47
+      }
+    ],
+    "list_cost_usd": 34.3,
+    "list_cost_by_class": {
+      "input": 2.92,
+      "output": 7.29,
+      "cache_write_5m": 5.83,
+      "cache_write_1h": 14.0,
+      "cache_read": 4.18,
+      "web": 0.08
+    },
+    "cost_by_billing_model": {
+      "api": {
+        "total_usd": 34.3,
+        "basis": "Every token at API list price, plus web search"
+      },
+      "team": {
+        "total_usd": 25.0,
+        "basis": "1 seat-months × $25 (standard, billed monthly); usage beyond plan limits not estimated",
+        "seat_months": 1,
+        "seat_price_usd": 25.0,
+        "extra_usage": "not_estimated"
+      },
+      "enterprise": {
+        "total_usd": 54.3,
+        "basis": "1 seat-months × $20 (billed annually), plus usage at API list price",
+        "seat_months": 1,
+        "seat_price_usd": 20.0
+      }
+    },
+    "headline": {
+      "billing_model": "api",
+      "total_usd": 34.3
+    },
+    "leverage_ratio": 1.37,
+    "assumptions": {
+      "usage_profile": {
+        "profile_id": "illustrative-sample-v1",
+        "kind": "illustrative",
+        "label": "Invented numbers, not anyone's usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 300000,
+          "output": 150000,
+          "cache_write_5m": 480000,
+          "cache_write_1h": 720000,
+          "cache_read": 8500000
+        },
+        "web_search_per_active_day": 2,
+        "active_days_per_week": 4,
+        "cache_hit_rate": 0.85,
+        "write_1h_share": 0.6,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        }
+      },
+      "notes": [
+        "Usage comes from an illustrative profile with invented numbers, not from anyone's ledger. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    },
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27"
+  },
+  "team_standard_annual": {
+    "inputs": {
+      "team_size": 25,
+      "duration_weeks": 26,
+      "billing_model": "team",
+      "team_plan": {
+        "seat_type": "standard",
+        "billing_cycle": "annual"
+      },
+      "model_mix": {
+        "claude-sonnet-5-5": 0.6,
+        "claude-opus-5-5": 0.3,
+        "claude-haiku-5-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.85,
+        "write_1h_share": 0.6
+      },
+      "usage_profile": "reference"
+    },
+    "tokens_by_class": {
+      "input": 780000000,
+      "output": 390000000,
+      "cache_write_5m": 1248000000,
+      "cache_write_1h": 1872000000,
+      "cache_read": 22100000000
+    },
+    "by_model": [
+      {
+        "model_id": "claude-sonnet-5-5",
+        "share": 0.6,
+        "tokens_by_class": {
+          "input": 468000000,
+          "output": 234000000,
+          "cache_write_5m": 748800000,
+          "cache_write_1h": 1123200000,
+          "cache_read": 13260000000
+        },
+        "list_cost_by_class": {
+          "input": 936.0,
+          "output": 2340.0,
+          "cache_write_5m": 1872.0,
+          "cache_write_1h": 4492.8,
+          "cache_read": 1326.0
+        },
+        "list_cost_usd": 10966.8
+      },
+      {
+        "model_id": "claude-opus-5-5",
+        "share": 0.3,
+        "tokens_by_class": {
+          "input": 234000000,
+          "output": 117000000,
+          "cache_write_5m": 374400000,
+          "cache_write_1h": 561600000,
+          "cache_read": 6630000000
+        },
+        "list_cost_by_class": {
+          "input": 936.0,
+          "output": 2340.0,
+          "cache_write_5m": 1872.0,
+          "cache_write_1h": 4492.8,
+          "cache_read": 1326.0
+        },
+        "list_cost_usd": 10966.8
+      },
+      {
+        "model_id": "claude-haiku-5-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 78000000,
+          "output": 39000000,
+          "cache_write_5m": 124800000,
+          "cache_write_1h": 187200000,
+          "cache_read": 2210000000
+        },
+        "list_cost_by_class": {
+          "input": 23.4,
+          "output": 58.5,
+          "cache_write_5m": 46.8,
+          "cache_write_1h": 112.32,
+          "cache_read": 66.3
+        },
+        "list_cost_usd": 307.32
+      }
+    ],
+    "list_cost_usd": 22292.92,
+    "list_cost_by_class": {
+      "input": 1895.4,
+      "output": 4738.5,
+      "cache_write_5m": 3790.8,
+      "cache_write_1h": 9097.92,
+      "cache_read": 2718.3,
+      "web": 52.0
+    },
+    "cost_by_billing_model": {
+      "api": {
+        "total_usd": 22292.92,
+        "basis": "Every token at API list price, plus web search"
+      },
+      "team": {
+        "total_usd": 3000.0,
+        "basis": "150 seat-months × $20 (standard, billed annually); usage beyond plan limits not estimated",
+        "seat_months": 150,
+        "seat_price_usd": 20.0,
+        "extra_usage": "not_estimated"
+      },
+      "enterprise": {
+        "total_usd": 25292.92,
+        "basis": "150 seat-months × $20 (billed annually), plus usage at API list price",
+        "seat_months": 150,
+        "seat_price_usd": 20.0
+      }
+    },
+    "headline": {
+      "billing_model": "team",
+      "total_usd": 3000.0
+    },
+    "leverage_ratio": 7.43,
+    "assumptions": {
+      "usage_profile": {
+        "profile_id": "illustrative-sample-v1",
+        "kind": "illustrative",
+        "label": "Invented numbers, not anyone's usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 300000,
+          "output": 150000,
+          "cache_write_5m": 480000,
+          "cache_write_1h": 720000,
+          "cache_read": 8500000
+        },
+        "web_search_per_active_day": 2,
+        "active_days_per_week": 4,
+        "cache_hit_rate": 0.85,
+        "write_1h_share": 0.6,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        }
+      },
+      "notes": [
+        "Usage comes from an illustrative profile with invented numbers, not from anyone's ledger. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    },
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27"
+  },
+  "enterprise_own_mix": {
+    "inputs": {
+      "team_size": 200,
+      "duration_weeks": 52,
+      "billing_model": "enterprise",
+      "team_plan": {
+        "seat_type": "premium",
+        "billing_cycle": "annual"
+      },
+      "model_mix": {
+        "claude-opus-5-5": 0.5,
+        "claude-sonnet-5-5": 0.4,
+        "claude-haiku-5-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.7,
+        "write_1h_share": 0.2
+      },
+      "usage_profile": "reference"
+    },
+    "tokens_by_class": {
+      "input": 24960000000,
+      "output": 6240000000,
+      "cache_write_5m": 79872000000,
+      "cache_write_1h": 19968000000,
+      "cache_read": 291200000000
+    },
+    "by_model": [
+      {
+        "model_id": "claude-opus-5-5",
+        "share": 0.5,
+        "tokens_by_class": {
+          "input": 12480000000,
+          "output": 3120000000,
+          "cache_write_5m": 39936000000,
+          "cache_write_1h": 9984000000,
+          "cache_read": 145600000000
+        },
+        "list_cost_by_class": {
+          "input": 49920.0,
+          "output": 62400.0,
+          "cache_write_5m": 199680.0,
+          "cache_write_1h": 79872.0,
+          "cache_read": 29120.0
+        },
+        "list_cost_usd": 420992.0
+      },
+      {
+        "model_id": "claude-sonnet-5-5",
+        "share": 0.4,
+        "tokens_by_class": {
+          "input": 9984000000,
+          "output": 2496000000,
+          "cache_write_5m": 31948800000,
+          "cache_write_1h": 7987200000,
+          "cache_read": 116480000000
+        },
+        "list_cost_by_class": {
+          "input": 19968.0,
+          "output": 24960.0,
+          "cache_write_5m": 79872.0,
+          "cache_write_1h": 31948.8,
+          "cache_read": 11648.0
+        },
+        "list_cost_usd": 168396.8
+      },
+      {
+        "model_id": "claude-haiku-5-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 2496000000,
+          "output": 624000000,
+          "cache_write_5m": 7987200000,
+          "cache_write_1h": 1996800000,
+          "cache_read": 29120000000
+        },
+        "list_cost_by_class": {
+          "input": 748.8,
+          "output": 936.0,
+          "cache_write_5m": 2995.2,
+          "cache_write_1h": 1198.08,
+          "cache_read": 873.6
+        },
+        "list_cost_usd": 6751.68
+      }
+    ],
+    "list_cost_usd": 596972.48,
+    "list_cost_by_class": {
+      "input": 70636.8,
+      "output": 88296.0,
+      "cache_write_5m": 282547.2,
+      "cache_write_1h": 113018.88,
+      "cache_read": 41641.6,
+      "web": 832.0
+    },
+    "cost_by_billing_model": {
+      "api": {
+        "total_usd": 596972.48,
+        "basis": "Every token at API list price, plus web search"
+      },
+      "team": {
+        "total_usd": 240000.0,
+        "basis": "2400 seat-months × $100 (premium, billed annually); usage beyond plan limits not estimated",
+        "seat_months": 2400,
+        "seat_price_usd": 100.0,
+        "extra_usage": "not_estimated"
+      },
+      "enterprise": {
+        "total_usd": 644972.48,
+        "basis": "2400 seat-months × $20 (billed annually), plus usage at API list price",
+        "seat_months": 2400,
+        "seat_price_usd": 20.0
+      }
+    },
+    "headline": {
+      "billing_model": "enterprise",
+      "total_usd": 644972.48
+    },
+    "leverage_ratio": 2.49,
+    "assumptions": {
+      "usage_profile": {
+        "profile_id": "illustrative-sample-v1",
+        "kind": "illustrative",
+        "label": "Invented numbers, not anyone's usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 300000,
+          "output": 150000,
+          "cache_write_5m": 480000,
+          "cache_write_1h": 720000,
+          "cache_read": 8500000
+        },
+        "web_search_per_active_day": 2,
+        "active_days_per_week": 4,
+        "cache_hit_rate": 0.85,
+        "write_1h_share": 0.6,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        }
+      },
+      "notes": [
+        "Usage comes from an illustrative profile with invented numbers, not from anyone's ledger. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    },
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27"
+  },
+  "maximum_mix": {
+    "inputs": {
+      "team_size": 1000,
+      "duration_weeks": 104,
+      "billing_model": "api",
+      "team_plan": {
+        "seat_type": "premium",
+        "billing_cycle": "monthly"
+      },
+      "model_mix": {
+        "claude-fable-5-2": 0.1,
+        "claude-fable-5-1": 0.1,
+        "claude-opus-5-5": 0.1,
+        "claude-opus-5": 0.1,
+        "claude-opus-4-8": 0.1,
+        "claude-sonnet-5-5": 0.1,
+        "claude-sonnet-5": 0.1,
+        "claude-sonnet-4-6": 0.1,
+        "claude-haiku-5-5": 0.1,
+        "claude-haiku-4-5": 0.1
+      },
+      "cache": {
+        "hit_rate": 0.85,
+        "write_1h_share": 0.6
+      },
+      "usage_profile": "reference"
+    },
+    "tokens_by_class": {
+      "input": 124800000000,
+      "output": 62400000000,
+      "cache_write_5m": 199680000000,
+      "cache_write_1h": 299520000000,
+      "cache_read": 3536000000000
+    },
+    "by_model": [
+      {
+        "model_id": "claude-fable-5-2",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 12480000000,
+          "output": 6240000000,
+          "cache_write_5m": 19968000000,
+          "cache_write_1h": 29952000000,
+          "cache_read": 353600000000
+        },
+        "list_cost_by_class": {
+          "input": 99840.0,
+          "output": 249600.0,
+          "cache_write_5m": 199680.0,
+          "cache_write_1h": 479232.0,
+          "cache_read": 70720.0
+        },
+        "list_cost_usd": 1099072.0
+      },
+      {
+        "model_id": "claude-fable-5-1",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 12480000000,
+          "output": 6240000000,
+          "cache_write_5m": 19968000000,
+          "cache_write_1h": 29952000000,
+          "cache_read": 353600000000
+        },
+        "list_cost_by_class": {
+          "input": 124800.0,
+          "output": 312000.0,
+          "cache_write_5m": 249600.0,
+          "cache_write_1h": 599040.0,
+          "cache_read": 88400.0
+        },
+        "list_cost_usd": 1373840.0
+      },
+      {
+        "model_id": "claude-opus-5-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 12480000000,
+          "output": 6240000000,
+          "cache_write_5m": 19968000000,
+          "cache_write_1h": 29952000000,
+          "cache_read": 353600000000
+        },
+        "list_cost_by_class": {
+          "input": 49920.0,
+          "output": 124800.0,
+          "cache_write_5m": 99840.0,
+          "cache_write_1h": 239616.0,
+          "cache_read": 70720.0
+        },
+        "list_cost_usd": 584896.0
+      },
+      {
+        "model_id": "claude-opus-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 12480000000,
+          "output": 6240000000,
+          "cache_write_5m": 19968000000,
+          "cache_write_1h": 29952000000,
+          "cache_read": 353600000000
+        },
+        "list_cost_by_class": {
+          "input": 62400.0,
+          "output": 156000.0,
+          "cache_write_5m": 124800.0,
+          "cache_write_1h": 299520.0,
+          "cache_read": 176800.0
+        },
+        "list_cost_usd": 819520.0
+      },
+      {
+        "model_id": "claude-opus-4-8",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 12480000000,
+          "output": 6240000000,
+          "cache_write_5m": 19968000000,
+          "cache_write_1h": 29952000000,
+          "cache_read": 353600000000
+        },
+        "list_cost_by_class": {
+          "input": 62400.0,
+          "output": 156000.0,
+          "cache_write_5m": 124800.0,
+          "cache_write_1h": 299520.0,
+          "cache_read": 176800.0
+        },
+        "list_cost_usd": 819520.0
+      },
+      {
+        "model_id": "claude-sonnet-5-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 12480000000,
+          "output": 6240000000,
+          "cache_write_5m": 19968000000,
+          "cache_write_1h": 29952000000,
+          "cache_read": 353600000000
+        },
+        "list_cost_by_class": {
+          "input": 24960.0,
+          "output": 62400.0,
+          "cache_write_5m": 49920.0,
+          "cache_write_1h": 119808.0,
+          "cache_read": 35360.0
+        },
+        "list_cost_usd": 292448.0
+      },
+      {
+        "model_id": "claude-sonnet-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 12480000000,
+          "output": 6240000000,
+          "cache_write_5m": 19968000000,
+          "cache_write_1h": 29952000000,
+          "cache_read": 353600000000
+        },
+        "list_cost_by_class": {
+          "input": 24960.0,
+          "output": 62400.0,
+          "cache_write_5m": 49920.0,
+          "cache_write_1h": 119808.0,
+          "cache_read": 70720.0
+        },
+        "list_cost_usd": 327808.0
+      },
+      {
+        "model_id": "claude-sonnet-4-6",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 12480000000,
+          "output": 6240000000,
+          "cache_write_5m": 19968000000,
+          "cache_write_1h": 29952000000,
+          "cache_read": 353600000000
+        },
+        "list_cost_by_class": {
+          "input": 37440.0,
+          "output": 93600.0,
+          "cache_write_5m": 74880.0,
+          "cache_write_1h": 179712.0,
+          "cache_read": 106080.0
+        },
+        "list_cost_usd": 491712.0
+      },
+      {
+        "model_id": "claude-haiku-5-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 12480000000,
+          "output": 6240000000,
+          "cache_write_5m": 19968000000,
+          "cache_write_1h": 29952000000,
+          "cache_read": 353600000000
+        },
+        "list_cost_by_class": {
+          "input": 3744.0,
+          "output": 9360.0,
+          "cache_write_5m": 7488.0,
+          "cache_write_1h": 17971.2,
+          "cache_read": 10608.0
+        },
+        "list_cost_usd": 49171.2
+      },
+      {
+        "model_id": "claude-haiku-4-5",
+        "share": 0.1,
+        "tokens_by_class": {
+          "input": 12480000000,
+          "output": 6240000000,
+          "cache_write_5m": 19968000000,
+          "cache_write_1h": 29952000000,
+          "cache_read": 353600000000
+        },
+        "list_cost_by_class": {
+          "input": 12480.0,
+          "output": 31200.0,
+          "cache_write_5m": 24960.0,
+          "cache_write_1h": 59904.0,
+          "cache_read": 35360.0
+        },
+        "list_cost_usd": 163904.0
+      }
+    ],
+    "list_cost_usd": 6030211.2,
+    "list_cost_by_class": {
+      "input": 502944.0,
+      "output": 1257360.0,
+      "cache_write_5m": 1005888.0,
+      "cache_write_1h": 2414131.2,
+      "cache_read": 841568.0,
+      "web": 8320.0
+    },
+    "cost_by_billing_model": {
+      "api": {
+        "total_usd": 6030211.2,
+        "basis": "Every token at API list price, plus web search"
+      },
+      "team": {
+        "total_usd": 3000000.0,
+        "basis": "24000 seat-months × $125 (premium, billed monthly); usage beyond plan limits not estimated",
+        "seat_months": 24000,
+        "seat_price_usd": 125.0,
+        "extra_usage": "not_estimated"
+      },
+      "enterprise": {
+        "total_usd": 6510211.2,
+        "basis": "24000 seat-months × $20 (billed annually), plus usage at API list price",
+        "seat_months": 24000,
+        "seat_price_usd": 20.0
+      }
+    },
+    "headline": {
+      "billing_model": "api",
+      "total_usd": 6030211.2
+    },
+    "leverage_ratio": 2.01,
+    "assumptions": {
+      "usage_profile": {
+        "profile_id": "illustrative-sample-v1",
+        "kind": "illustrative",
+        "label": "Invented numbers, not anyone's usage",
+        "window": null,
+        "tokens_per_active_day": {
+          "input": 300000,
+          "output": 150000,
+          "cache_write_5m": 480000,
+          "cache_write_1h": 720000,
+          "cache_read": 8500000
+        },
+        "web_search_per_active_day": 2,
+        "active_days_per_week": 4,
+        "cache_hit_rate": 0.85,
+        "write_1h_share": 0.6,
+        "long_prompt_over_tokens": 100000,
+        "long_prompt_share": 0.5,
+        "measured_mix": null,
+        "roll_forward": {},
+        "model_mix": {
+          "claude-sonnet-5-5": 0.6,
+          "claude-opus-5-5": 0.3,
+          "claude-haiku-5-5": 0.1
+        }
+      },
+      "notes": [
+        "Usage comes from an illustrative profile with invented numbers, not from anyone's ledger. It is not a forecast.",
+        "Token volume is assumed not to depend on the model. Real tokenisers and output lengths differ.",
+        "On Team, usage beyond plan limits is billed at API rates as extra usage. Plan limits aren't published as token quotas, so extra usage isn't estimated.",
+        "Seats are billed for whole months, and the annual price assumes an annual commitment.",
+        "All figures are list prices, excluding tax and any negotiated discount.",
+        "Fast mode and US-only inference are not modelled.",
+        "Seat limits aren't applied. Claude sells Team for 2 to 150 seats and Enterprise for at least 20 seats; every billing model here is priced for the team's own size."
+      ]
+    },
+    "price_book_version": "anthropic-2026-11-16",
+    "seat_prices_verified_on": "2026-10-27"
+  }
+}

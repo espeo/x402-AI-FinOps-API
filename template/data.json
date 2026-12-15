@@ -1,0 +1,188 @@
+{
+  "_comment": "Inputs of the calculation template (template/build.py): the price-book version, the public seat price list and the usage profiles the internal estimate service uses (SPEC §4.3, §6). Update them with the service, then rebuild the workbook.",
+  "price_book": {
+    "version": "anthropic-2026-11-16",
+    "unit": "USD per 1M tokens",
+    "web_search_usd_per_1k": 10.0,
+    "models": {
+      "claude-fable-5-2": {
+        "input": 8,
+        "output": 40,
+        "cache_write_5m": 10,
+        "cache_write_1h": 16,
+        "cache_read": 0.2
+      },
+      "claude-fable-5-1": {
+        "input": 10,
+        "output": 50,
+        "cache_write_5m": 12.5,
+        "cache_write_1h": 20,
+        "cache_read": 0.25
+      },
+      "claude-fable-5": {
+        "input": 10,
+        "output": 50,
+        "cache_write_5m": 12.5,
+        "cache_write_1h": 20,
+        "cache_read": 1.0
+      },
+      "claude-opus-5-5": {
+        "input": 4,
+        "output": 20,
+        "cache_write_5m": 5,
+        "cache_write_1h": 8,
+        "cache_read": 0.2
+      },
+      "claude-opus-5": {
+        "input": 5,
+        "output": 25,
+        "cache_write_5m": 6.25,
+        "cache_write_1h": 10,
+        "cache_read": 0.5
+      },
+      "claude-opus-4-8": {
+        "input": 5,
+        "output": 25,
+        "cache_write_5m": 6.25,
+        "cache_write_1h": 10,
+        "cache_read": 0.5
+      },
+      "claude-opus-4-7": {
+        "input": 5,
+        "output": 25,
+        "cache_write_5m": 6.25,
+        "cache_write_1h": 10,
+        "cache_read": 0.5
+      },
+      "claude-opus-4-6": {
+        "input": 5,
+        "output": 25,
+        "cache_write_5m": 6.25,
+        "cache_write_1h": 10,
+        "cache_read": 0.5
+      },
+      "claude-sonnet-5-5": {
+        "input": 2,
+        "output": 10,
+        "cache_write_5m": 2.5,
+        "cache_write_1h": 4,
+        "cache_read": 0.1
+      },
+      "claude-sonnet-5": {
+        "input": 2,
+        "output": 10,
+        "cache_write_5m": 2.5,
+        "cache_write_1h": 4,
+        "cache_read": 0.2
+      },
+      "claude-sonnet-4-6": {
+        "input": 3,
+        "output": 15,
+        "cache_write_5m": 3.75,
+        "cache_write_1h": 6,
+        "cache_read": 0.3
+      },
+      "claude-haiku-5-5": {
+        "input": 0.1,
+        "output": 0.5,
+        "cache_write_5m": 0.125,
+        "cache_write_1h": 0.2,
+        "cache_read": 0.01,
+        "long_prompt": {
+          "over_tokens": 100000,
+          "input": 0.5,
+          "output": 2.5,
+          "cache_write_5m": 0.625,
+          "cache_write_1h": 1,
+          "cache_read": 0.05
+        }
+      },
+      "claude-haiku-4-5": {
+        "input": 1,
+        "output": 5,
+        "cache_write_5m": 1.25,
+        "cache_write_1h": 2,
+        "cache_read": 0.1
+      }
+    }
+  },
+  "seat_prices": {
+    "source": "https://claude.com/pricing",
+    "verified_on": "2026-10-27",
+    "team": {
+      "seats": {
+        "min": 2,
+        "max": 150
+      },
+      "standard": {
+        "annual": 20,
+        "monthly": 25
+      },
+      "premium": {
+        "annual": 100,
+        "monthly": 125
+      }
+    },
+    "enterprise": {
+      "seats": {
+        "min": 20
+      },
+      "seat_annual": 20,
+      "usage": "api_rates"
+    }
+  },
+  "profiles": [
+    {
+      "profile_id": "illustrative-sample-v1",
+      "kind": "illustrative",
+      "label": "Invented numbers, not anyone's usage",
+      "window": null,
+      "tokens_per_active_day": {
+        "input": 300000,
+        "output": 150000,
+        "cache_write_5m": 480000,
+        "cache_write_1h": 720000,
+        "cache_read": 8500000
+      },
+      "web_search_per_active_day": 2,
+      "active_days_per_week": 4,
+      "cache_hit_rate": 0.85,
+      "write_1h_share": 0.6,
+      "long_prompt_over_tokens": 100000,
+      "long_prompt_share": 0.5,
+      "measured_mix": null,
+      "roll_forward": {},
+      "model_mix": {
+        "claude-sonnet-5-5": 0.6,
+        "claude-opus-5-5": 0.3,
+        "claude-haiku-5-5": 0.1
+      }
+    },
+    {
+      "profile_id": "vendor-figure-sample-v1",
+      "kind": "vendor_figure",
+      "label": "Anthropic-published typical cost (vendor figure): tokens derived from about $13 per developer per active day, not measured usage",
+      "window": null,
+      "tokens_per_active_day": {
+        "input": 454853,
+        "output": 227426,
+        "cache_write_5m": 727765,
+        "cache_write_1h": 1091647,
+        "cache_read": 12887500
+      },
+      "web_search_per_active_day": 3.0324,
+      "active_days_per_week": 3.5503,
+      "cache_hit_rate": 0.8499999835111546,
+      "write_1h_share": 0.5999998900743757,
+      "long_prompt_over_tokens": 100000,
+      "long_prompt_share": 0.5,
+      "measured_mix": null,
+      "roll_forward": {},
+      "model_mix": {
+        "claude-sonnet-5-5": 0.6,
+        "claude-opus-5-5": 0.3,
+        "claude-haiku-5-5": 0.1
+      }
+    }
+  ]
+}

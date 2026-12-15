@@ -1,0 +1,10 @@
+# Only what the image needs goes in the build context. Everything else stays out, above all
+# the *.env files (the server's .env and the payer's accept.env) and data/.
+*
+!app/
+!fixtures/snapshots/
+!openapi.yaml
+!API.md
+!pyproject.toml
+!uv.lock
+**/__pycache__
